@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control Consejos Municipales de Protección Civil | Gestión de Sesiones y Acuerdos</title>
+    <title>Consejo Municipal de Protección Civil | CMPC-GIRyB Tonatico 2025–2027</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -22,7 +22,7 @@
                     colors: {
                         navy: {
                             950: '#08173d',
-                            900: '#0f296b', // Institucional principal (tarjeta de referencia)
+                            900: '#0f296b', // Institucional principal Tonatico
                             800: '#16388c',
                             700: '#1e48ad',
                             100: '#e8eefc',
@@ -30,9 +30,14 @@
                         },
                         amberInst: {
                             600: '#92400e',
-                            500: '#b45309',
-                            100: '#fef3c7', // Fondo etiqueta "EN OBRA" / Acento dorado suave
+                            500: '#d97706',
+                            100: '#fef3c7',
                             50: '#fffbeb',
+                        },
+                        pcOrange: {
+                            600: '#ea580c',
+                            500: '#f97316',
+                            100: '#ffedd5',
                         }
                     }
                 }
@@ -74,44 +79,66 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-    <!-- Top Institutional Bar -->
+    <!-- Top Institutional Bar: H. Ayuntamiento de Tonatico 2025-2027 -->
     <header class="bg-navy-900 text-white shadow-md sticky top-0 z-30 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-4 gap-4">
                 <div class="flex items-start sm:items-center gap-3.5">
-                    <!-- Institutional Shield Icon -->
-                    <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
-                        <i class="fa-solid fa-shield-halved text-amber-300 text-2xl"></i>
+                    <!-- Institutional Emblem SVG: Protección Civil Tonatico 2025-2027 -->
+                    <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner p-1">
+                        <svg viewBox="0 0 100 100" class="w-full h-full" aria-label="Emblema Protección Civil Tonatico">
+                            <defs>
+                                <linearGradient id="pcBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#1e48ad"/>
+                                    <stop offset="100%" stop-color="#08173d"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Outer institutional ring -->
+                            <circle cx="50" cy="50" r="46" fill="url(#pcBlueGrad)" stroke="#fbbf24" stroke-width="3.5"/>
+                            <circle cx="50" cy="50" r="39" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+                            <!-- Civil Protection Orange Triangle -->
+                            <polygon points="50,20 77,67 23,67" fill="#ea580c" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                            <!-- Inner Shield / Flame Emblem -->
+                            <path d="M50 34 C54 41, 58 46, 55 53 C53 57, 47 57, 45 53 C42 46, 46 41, 50 34 Z" fill="#fef3c7"/>
+                            <!-- Bottom Ribbon Text -->
+                            <rect x="18" y="71" width="64" height="13" rx="6.5" fill="#0f296b" stroke="#fbbf24" stroke-width="1.2"/>
+                            <text x="50" y="80" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="7.5" font-weight="800" letter-spacing="0.6">TONATICO 25-27</text>
+                        </svg>
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/15 text-white border border-white/20">
-                                CONSEJO MUNICIPAL
+                            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/15 text-amber-200 border border-white/20">
+                                H. AYUNTAMIENTO CONSTITUCIONAL DE TONATICO, ESTADO DE MÉXICO • 2025–2027
                             </span>
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-amberInst-100 text-amberInst-600">
-                                <i class="fa-solid fa-circle-check mr-1 text-[10px]"></i>Módulo Activo 2026
+                            <span id="drive-status-badge" onclick="openDriveConfigModal()" title="Configurar conexión con Google Drive / Apps Script"
+                                class="cursor-pointer px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-amberInst-100 text-amberInst-600 hover:bg-amber-200 transition">
+                                <i class="fa-solid fa-hard-drive mr-1 text-[10px]"></i>Modo Local (Configurar Drive)
                             </span>
                         </div>
-                        <h1 class="text-lg sm:text-xl font-bold leading-tight tracking-tight text-white">
-                            Control Consejos Municipales de Protección Civil, Gestión Integral del Riesgo y Bomberos
+                        <h1 class="text-base sm:text-xl font-extrabold leading-tight tracking-tight text-white">
+                            Control del Consejo Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos
                         </h1>
                         <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">
-                            Gestión de sesiones, actas en PDF, documentación adjunta y seguimiento de acuerdos del Consejo Municipal
+                            CMPC-GIRyB Tonatico • "Tonatico, Gobierno en Movimiento" • Expedientes, Actas en PDF y Acuerdos
                         </p>
                     </div>
                 </div>
 
                 <!-- Header Action Buttons -->
-                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                    <button onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium border border-white/20 transition flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button onclick="openDriveConfigModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition flex items-center gap-1.5" title="Conectar carpeta de Google Drive mediante Apps Script">
+                        <i class="fa-brands fa-google-drive text-amber-300"></i>
+                        <span>Google Drive</span>
+                    </button>
+                    <button onclick="exportToCSV()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-file-csv text-emerald-300"></i>
-                        <span>Exportar CSV</span>
+                        <span>CSV</span>
                     </button>
-                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium border border-white/20 transition flex items-center gap-2">
+                    <button onclick="window.print()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-print text-amber-300"></i>
-                        <span class="hidden sm:inline">Imprimir Reporte</span>
+                        <span class="hidden sm:inline">Cédula</span>
                     </button>
-                    <button onclick="openSessionModal()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                    <button onclick="openSessionModal()" class="px-4 py-2.5 rounded-xl bg-pcOrange-600 hover:bg-pcOrange-500 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2 border border-orange-400/40">
                         <i class="fa-solid fa-plus"></i>
                         <span>Nueva Sesión</span>
                     </button>
@@ -124,18 +151,18 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
         <!-- KPI Dashboard Cards -->
-        <section aria-label="Indicadores Clave" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <!-- KPI 1: Total Sesiones -->
+        <section aria-label="Indicadores Clave CMPC Tonatico" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- KPI 1: Sesiones del Consejo -->
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 card-left-accent flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Sesiones</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Sesiones Consejo</span>
                     <div class="w-9 h-9 rounded-xl bg-navy-50 text-navy-900 flex items-center justify-center">
                         <i class="fa-solid fa-landmark"></i>
                     </div>
                 </div>
                 <div class="mt-3 flex items-baseline justify-between">
                     <p id="kpi-sessions" class="text-2xl font-extrabold text-navy-900">0</p>
-                    <span id="kpi-municipalities" class="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-lg">0 municipios</span>
+                    <span id="kpi-quorum-avg" class="text-xs font-medium text-navy-900 bg-navy-50 px-2 py-0.5 rounded-lg">Quórum 0%</span>
                 </div>
             </div>
 
@@ -149,21 +176,21 @@
                 </div>
                 <div class="mt-3 flex items-baseline justify-between">
                     <p id="kpi-pdfs" class="text-2xl font-extrabold text-slate-800">0</p>
-                    <span id="kpi-total-files" class="text-xs font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded-lg">0 adjuntos</span>
+                    <span id="kpi-total-files" class="text-xs font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded-lg">0 anexos</span>
                 </div>
             </div>
 
             <!-- KPI 3: Acuerdos Totales -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-blue-600 flex flex-col justify-between">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-pcOrange-600 flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Acuerdos Totales</span>
-                    <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Acuerdos Emitidos</span>
+                    <div class="w-9 h-9 rounded-xl bg-pcOrange-100 text-pcOrange-600 flex items-center justify-center">
                         <i class="fa-solid fa-handshake"></i>
                     </div>
                 </div>
                 <div class="mt-3 flex items-baseline justify-between">
                     <p id="kpi-agreements" class="text-2xl font-extrabold text-slate-800">0</p>
-                    <span class="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg">Registrados</span>
+                    <span class="text-xs font-medium text-pcOrange-600 bg-pcOrange-100 px-2 py-0.5 rounded-lg">ACU-CMPC</span>
                 </div>
             </div>
 
@@ -188,7 +215,7 @@
             <!-- KPI 5: Porcentaje de Avance -->
             <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-emerald-600 flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Avance Global</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cumplimiento</span>
                     <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
                         <i class="fa-solid fa-chart-line"></i>
                     </div>
@@ -196,7 +223,7 @@
                 <div class="mt-2">
                     <div class="flex items-baseline justify-between mb-1.5">
                         <p id="kpi-progress-text" class="text-2xl font-extrabold text-emerald-700">0%</p>
-                        <span class="text-[11px] font-medium text-slate-500">Meta 100%</span>
+                        <span class="text-[11px] font-medium text-slate-500">Tonatico 25-27</span>
                     </div>
                     <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                         <div id="kpi-progress-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -210,7 +237,7 @@
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-filter text-navy-900"></i>
-                    <h2 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Búsqueda y Filtros Avanzados</h2>
+                    <h2 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Búsqueda y Filtros del Consejo Municipal de Tonatico</h2>
                 </div>
                 <div class="flex items-center gap-3 text-xs">
                     <button onclick="resetFilters()" class="text-slate-500 hover:text-navy-900 font-medium flex items-center gap-1 transition">
@@ -218,7 +245,7 @@
                     </button>
                     <span class="text-slate-300">|</span>
                     <button onclick="restoreDemoData()" class="text-navy-800 hover:underline font-medium flex items-center gap-1">
-                        <i class="fa-solid fa-database"></i> Restaurar datos de ejemplo
+                        <i class="fa-solid fa-database"></i> Restaurar sesiones base 2026
                     </button>
                 </div>
             </div>
@@ -226,29 +253,29 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <!-- Quick Search -->
                 <div class="lg:col-span-2 relative">
-                    <label for="search-input" class="block text-xs font-semibold text-slate-600 mb-1">Buscar por folio, tema, sede o acuerdo</label>
+                    <label for="search-input" class="block text-xs font-semibold text-slate-600 mb-1">Buscar por oficio/folio, acuerdo, tema o recinto</label>
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                        <input type="text" id="search-input" oninput="applyFilters()" placeholder="Ej. CMPC-001, Lluvias, Atlas de Riesgos..."
+                        <input type="text" id="search-input" oninput="applyFilters()" placeholder="Ej. CMPC-GIRyBT/CONSEJO, Pueblo Mágico, Lluvias..."
                             class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
                     </div>
                 </div>
 
-                <!-- Filter Municipality / Region -->
+                <!-- Filter Responsible Department in Tonatico -->
                 <div>
-                    <label for="filter-municipality" class="block text-xs font-semibold text-slate-600 mb-1">Municipio / Región</label>
-                    <select id="filter-municipality" onchange="applyFilters()"
+                    <label for="filter-department" class="block text-xs font-semibold text-slate-600 mb-1">Área Municipal Responsable</label>
+                    <select id="filter-department" onchange="applyFilters()"
                         class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
-                        <option value="">Todos los municipios</option>
+                        <option value="">Todas las dependencias</option>
                     </select>
                 </div>
 
                 <!-- Filter Session Type -->
                 <div>
-                    <label for="filter-type" class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Sesión</label>
+                    <label for="filter-type" class="block text-xs font-semibold text-slate-600 mb-1">Carácter de la Sesión</label>
                     <select id="filter-type" onchange="applyFilters()"
                         class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
-                        <option value="">Todos los tipos</option>
+                        <option value="">Todos los caracteres</option>
                         <option value="Instalación">Instalación</option>
                         <option value="Ordinaria">Ordinaria</option>
                         <option value="Extraordinaria">Extraordinaria</option>
@@ -259,7 +286,7 @@
                 <!-- Filter Quarter / Agreement Status -->
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label for="filter-quarter" class="block text-xs font-semibold text-slate-600 mb-1">Periodo</label>
+                        <label for="filter-quarter" class="block text-xs font-semibold text-slate-600 mb-1">Trimestre</label>
                         <select id="filter-quarter" onchange="applyFilters()"
                             class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
                             <option value="">Todo 2026</option>
@@ -270,7 +297,7 @@
                         </select>
                     </div>
                     <div>
-                        <label for="filter-status" class="block text-xs font-semibold text-slate-600 mb-1">Acuerdos</label>
+                        <label for="filter-status" class="block text-xs font-semibold text-slate-600 mb-1">Estatus</label>
                         <select id="filter-status" onchange="applyFilters()"
                             class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
                             <option value="">Todos</option>
@@ -290,26 +317,26 @@
                     <button id="tab-sessions-btn" onclick="switchTab('sessions')"
                         class="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center gap-2 bg-navy-900 text-white shadow-sm">
                         <i class="fa-solid fa-folder-open"></i>
-                        <span>Sesiones y Documentación</span>
+                        <span>Sesiones y Actas PDF</span>
                         <span id="badge-sessions-count" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">0</span>
                     </button>
                     <button id="tab-agreements-btn" onclick="switchTab('agreements')"
                         class="px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-700 hover:text-navy-900">
                         <i class="fa-solid fa-clipboard-check"></i>
-                        <span>Seguimiento de Acuerdos</span>
+                        <span>Matriz de Acuerdos</span>
                         <span id="badge-agreements-count" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-300 text-slate-800">0</span>
                     </button>
                 </div>
 
                 <div class="text-xs text-slate-500 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-info text-navy-800"></i>
-                    <span>Haz clic en cualquier archivo PDF o adjunto para previsualizarlo o descargarlo.</span>
+                    <i class="fa-solid fa-circle-info text-pcOrange-600"></i>
+                    <span>Selecciona cualquier Acta PDF o anexo para previsualizarlo o descargarlo al instante.</span>
                 </div>
             </div>
 
             <!-- TAB 1: Sesiones y Documentación -->
             <div id="view-sessions" class="space-y-4">
-                <!-- Dynamically rendered session cards/rows -->
+                <!-- Dynamically rendered session cards -->
             </div>
 
             <!-- TAB 2: Seguimiento Global de Acuerdos -->
@@ -318,13 +345,12 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
-                                <th class="py-3.5 px-4 font-semibold">Folio / Sesión</th>
-                                <th class="py-3.5 px-4 font-semibold">Municipio</th>
+                                <th class="py-3.5 px-4 font-semibold">Folio Acuerdo / Sesión</th>
                                 <th class="py-3.5 px-4 font-semibold">Descripción del Acuerdo</th>
-                                <th class="py-3.5 px-4 font-semibold">Área Responsable</th>
+                                <th class="py-3.5 px-4 font-semibold">Dependencia Municipal Responsable</th>
                                 <th class="py-3.5 px-4 font-semibold">Fecha Límite</th>
-                                <th class="py-3.5 px-4 font-semibold">Estatus (Interactivo)</th>
-                                <th class="py-3.5 px-4 font-semibold text-right no-print">Acciones</th>
+                                <th class="py-3.5 px-4 font-semibold">Estatus (Semáforo)</th>
+                                <th class="py-3.5 px-4 font-semibold text-right no-print">Expediente</th>
                             </tr>
                         </thead>
                         <tbody id="agreements-table-body" class="divide-y divide-slate-100 text-sm">
@@ -340,8 +366,10 @@
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-4 mt-10 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p class="font-medium text-navy-900">Sistema Estatal / Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos</p>
-            <p>Almacenamiento local seguro en navegador • Soporte multipropósito PDF, XLSX, DOCX, PPTX e Imágenes</p>
+            <p class="font-semibold text-navy-900">
+                Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos • Tonatico, Estado de México (2025–2027)
+            </p>
+            <p>Av. Sebastián Lealva esq. Alfredo del Mazo Vélez, Barrio Santa María Sur • Tonatico, Méx.</p>
         </div>
     </footer>
 
@@ -353,12 +381,12 @@
             <!-- Modal Header -->
             <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-xl bg-pcOrange-600/20 border border-pcOrange-500/40 flex items-center justify-center">
                         <i class="fa-solid fa-file-signature text-amber-300 text-lg"></i>
                     </div>
                     <div>
-                        <h3 id="modal-form-title" class="text-base sm:text-lg font-bold">Registrar Nueva Sesión del Consejo Municipal</h3>
-                        <p class="text-xs text-blue-200">Complete los datos de la sesión, adjunte el Acta en PDF y registre los acuerdos</p>
+                        <h3 id="modal-form-title" class="text-base sm:text-lg font-bold">Registrar Sesión del Consejo Municipal de Tonatico</h3>
+                        <p class="text-xs text-blue-200">CMPC-GIRyB Tonatico • Sube el Acta en PDF, anexos y registra los acuerdos tomados</p>
                     </div>
                 </div>
                 <button onclick="closeSessionModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
@@ -374,31 +402,24 @@
                 <div class="space-y-4">
                     <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
                         <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">1</span>
-                        <h4 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Datos Generales de la Sesión</h4>
+                        <h4 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Datos Oficiales de la Sesión (Tonatico, Edo. Méx.)</h4>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="sm:col-span-2 lg:col-span-1">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Folio / Oficio Oficial *</label>
+                            <input type="text" id="form-folio" required placeholder="CMPC-GIRyBT/CONSEJO/2026/005"
+                                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none font-mono">
+                        </div>
+
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Folio / Número de Sesión *</label>
-                            <input type="text" id="form-folio" required placeholder="Ej. CMPC-2026-005"
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Número / Denominación *</label>
+                            <input type="text" id="form-session-number" required placeholder="Ej. Séptima Sesión Ordinaria"
                                 class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Municipio / Región *</label>
-                            <input type="text" id="form-municipality" required list="municipalities-list" placeholder="Ej. Guadalajara / Región Centro"
-                                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none">
-                            <datalist id="municipalities-list">
-                                <option value="Centro / Capital">
-                                <option value="Norte / Sierra">
-                                <option value="Costa / Puerto">
-                                <option value="Sur / Valle">
-                                <option value="Altos / Región Oriente">
-                            </datalist>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de Sesión *</label>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Carácter de Sesión *</label>
                             <select id="form-type" required
                                 class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none bg-white">
                                 <option value="Ordinaria">Sesión Ordinaria</option>
@@ -421,39 +442,46 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Quórum (Asistentes / Total) *</label>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Quórum Legal (Asist. / Total) *</label>
                             <div class="flex items-center gap-2">
-                                <input type="number" id="form-quorum-present" required min="1" value="18" placeholder="Asist."
+                                <input type="number" id="form-quorum-present" required min="1" value="16" placeholder="Asist."
                                     class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 outline-none">
                                 <span class="text-slate-400 font-bold">/</span>
-                                <input type="number" id="form-quorum-total" required min="1" value="20" placeholder="Total"
+                                <input type="number" id="form-quorum-total" required min="1" value="18" placeholder="Total"
                                     class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 outline-none">
                             </div>
                         </div>
 
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tema Principal / Orden del Día *</label>
-                            <input type="text" id="form-topic" required placeholder="Ej. Plan Operativo de Prevención de Incendios Forestales y Temporada de Estiaje"
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tema Central / Orden del Día *</label>
+                            <input type="text" id="form-topic" required placeholder="Ej. Revisión del Programa Municipal de Protección Civil y Operativo Balnearios"
                                 class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Lugar / Sede *</label>
-                            <input type="text" id="form-location" required placeholder="Ej. Sala de Cabildo / Base Central Bomberos"
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Recinto Sede en Tonatico *</label>
+                            <input type="text" id="form-location" required list="tonatico-venues-list" placeholder="Salón de Cabildos, Palacio Municipal"
                                 class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none">
+                            <datalist id="tonatico-venues-list">
+                                <option value="Salón de Cabildos, Palacio Municipal de Tonatico">
+                                <option value="Sala de Juntas CMPC-GIRyB (Av. Sebastián Lealva esq. Alfredo del Mazo Vélez)">
+                                <option value="Auditorio Municipal de Tonatico">
+                                <option value="Sala de Juntas DIF Municipal Tonatico">
+                                <option value="Centro de Mando C2 / Seguridad Pública Tonatico">
+                            </datalist>
                         </div>
                     </div>
                 </div>
 
                 <!-- Section B: Carga de Acta en PDF y Otros Documentos -->
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
                         <div class="flex items-center gap-2">
                             <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">2</span>
-                            <h4 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Carga de Acta en PDF y Documentación Adjunta</h4>
+                            <h4 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Carga de Acta en PDF y Documentos Complementarios</h4>
                         </div>
                         <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amberInst-100 text-amberInst-600">
-                            Soporta PDF, Excel, Word, PowerPoint e Imágenes
+                            Carpeta Drive: CONSEJO_MUNICIPAL / [Folio]
                         </span>
                     </div>
 
@@ -468,8 +496,8 @@
                                 <i class="fa-solid fa-file-pdf text-xl"></i>
                             </div>
                             <p class="text-sm font-bold text-slate-800">Subir Acta de Sesión (PDF)</p>
-                            <p class="text-xs text-slate-500 mt-1">Arrastra el archivo PDF firmado aquí o <span class="text-rose-600 font-semibold underline">selecciona archivo</span></p>
-                            <span class="inline-block mt-2 text-[11px] font-medium text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-md">Documento Principal</span>
+                            <p class="text-xs text-slate-500 mt-1">Arrastra el Acta firmada en PDF aquí o <span class="text-rose-600 font-semibold underline">selecciona archivo</span></p>
+                            <span class="inline-block mt-2 text-[11px] font-medium text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-md">Documento Principal del Expediente</span>
                         </div>
 
                         <!-- Dropzone 2: Otros Documentos Adjuntos -->
@@ -481,9 +509,9 @@
                             <div class="w-11 h-11 rounded-xl bg-navy-100 text-navy-900 flex items-center justify-center mx-auto mb-2">
                                 <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
                             </div>
-                            <p class="text-sm font-bold text-slate-800">Subir Otros Documentos Adjuntos</p>
-                            <p class="text-xs text-slate-500 mt-1">Lista de asistencia (.xlsx), Orden del día (.docx), Presentación (.pptx), Fotos (.jpg/.png)</p>
-                            <span class="inline-block mt-2 text-[11px] font-medium text-navy-900 bg-navy-100 px-2.5 py-0.5 rounded-md">Selección Múltiple</span>
+                            <p class="text-sm font-bold text-slate-800">Subir Anexos y Evidencias</p>
+                            <p class="text-xs text-slate-500 mt-1">Convocatoria, Lista de asistencia (.xlsx), Orden del día (.docx), Presentación (.pptx), Evidencia (.jpg/.png)</p>
+                            <span class="inline-block mt-2 text-[11px] font-medium text-navy-900 bg-navy-100 px-2.5 py-0.5 rounded-md">Carga Múltiple Permitida</span>
                         </div>
                     </div>
 
@@ -498,13 +526,27 @@
                     <div class="flex items-center justify-between border-b border-slate-200 pb-2">
                         <div class="flex items-center gap-2">
                             <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">3</span>
-                            <h4 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Acuerdos Tomados en la Sesión</h4>
+                            <h4 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Acuerdos del Consejo Municipal de Tonatico</h4>
                         </div>
                         <button type="button" onclick="addAgreementRow()"
                             class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-sm">
                             <i class="fa-solid fa-plus"></i> Agregar Acuerdo
                         </button>
                     </div>
+
+                    <!-- Datalist of Official Tonatico Municipal Departments -->
+                    <datalist id="tonatico-departments-list">
+                        <option value="Coordinación Municipal de Protección Civil, GIR y Bomberos">
+                        <option value="Dirección de Obras Públicas y Desarrollo Urbano">
+                        <option value="Dirección de Seguridad Pública y Tránsito Municipal">
+                        <option value="Dirección de Turismo y Cultura (Pueblo Mágico)">
+                        <option value="Dirección de Servicios Públicos">
+                        <option value="Sistema Municipal DIF Tonatico">
+                        <option value="Secretaría del Ayuntamiento">
+                        <option value="Tesorería Municipal">
+                        <option value="Simplificación y Digitalización">
+                        <option value="Dirección de Ecología y Medio Ambiente">
+                    </datalist>
 
                     <div id="modal-agreements-container" class="space-y-3">
                         <!-- Dynamic agreement input rows -->
@@ -517,10 +559,10 @@
                         class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold text-sm transition">
                         Cancelar
                     </button>
-                    <button type="submit"
+                    <button type="submit" id="save-session-submit-btn"
                         class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
                         <i class="fa-solid fa-floppy-disk"></i>
-                        <span>Guardar Sesión y Documentos</span>
+                        <span>Guardar Sesión y Sincronizar</span>
                     </button>
                 </div>
             </form>
@@ -540,7 +582,7 @@
                     </div>
                     <div class="min-w-0">
                         <h3 id="viewer-file-name" class="text-sm sm:text-base font-bold truncate">Acta_Sesion.pdf</h3>
-                        <p id="viewer-session-meta" class="text-xs text-slate-300 truncate">Folio • Municipio • Fecha</p>
+                        <p id="viewer-session-meta" class="text-xs text-slate-300 truncate">Folio • Tonatico • Fecha</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -560,7 +602,7 @@
             <div class="flex-1 flex flex-col md:flex-row overflow-hidden bg-slate-100">
                 <!-- Left Sidebar: All attachments for this session -->
                 <aside class="w-full md:w-72 bg-white border-b md:border-b-0 md:border-r border-slate-200 p-4 overflow-y-auto shrink-0">
-                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Expediente de la Sesión</p>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Expediente CMPC Tonatico</p>
                     <div id="viewer-attachments-sidebar" class="space-y-2">
                         <!-- Dynamically rendered attachment buttons -->
                     </div>
@@ -568,7 +610,114 @@
 
                 <!-- Right Preview Area -->
                 <div id="viewer-content-area" class="flex-1 overflow-auto p-4 sm:p-6 flex items-center justify-center">
-                    <!-- Dynamic iframe (real PDF), image preview, or simulated institutional document preview -->
+                    <!-- Dynamic iframe (real PDF), image preview, or Tonatico institutional document preview -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: CONFIGURACIÓN GOOGLE APPS SCRIPT / DRIVE CMPC-GIRyB TONATICO -->
+    <!-- ===================================================================== -->
+    <div id="drive-config-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden my-auto">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                        <i class="fa-brands fa-google-drive text-amber-300 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold">Conexión Google Drive / Apps Script — Tonatico</h3>
+                        <p class="text-xs text-blue-200">Respaldo automático en carpeta institucional CONSEJO_MUNICIPAL/[Folio]</p>
+                    </div>
+                </div>
+                <button onclick="closeDriveConfigModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm">
+                <div class="p-3.5 rounded-xl bg-navy-50 border border-navy-100 text-navy-900 text-xs leading-relaxed">
+                    <strong>¿Cómo funciona?</strong> El sistema trabaja de forma inmediata en tu navegador (<code class="font-mono bg-white px-1 rounded">localStorage</code> + visor PDF instantáneo). Si deseas que cada Acta PDF y anexo subido se guarde automáticamente en una carpeta de Google Drive de la <strong>CMPC-GIRyB Tonatico</strong>, pega abajo la URL de implementación de tu Web App de Google Apps Script.
+                </div>
+
+                <div class="space-y-2">
+                    <label for="apps-script-url-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wide">
+                        URL de Implementación Web App (Google Apps Script)
+                    </label>
+                    <input type="url" id="apps-script-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                        class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-mono border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 outline-none">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <span class="text-[11px] text-slate-500">Deja vacío para operar en modo local sin conexión externa.</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="clearDriveConfig()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs font-semibold">
+                                Desconectar
+                            </button>
+                            <button type="button" onclick="saveDriveConfig()" class="px-4 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">
+                                Guardar URL de Conexión
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ready-to-copy Code.gs for Google Apps Script -->
+                <div class="space-y-2 pt-2 border-t border-slate-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-navy-900 uppercase tracking-wide">
+                            <i class="fa-solid fa-code mr-1"></i> Código listo para Google Apps Script (Code.gs)
+                        </span>
+                        <button type="button" onclick="copyAppsScriptCode()"
+                            class="px-3 py-1 rounded-lg bg-amberInst-100 hover:bg-amber-200 text-amberInst-600 font-bold text-xs flex items-center gap-1.5 transition">
+                            <i class="fa-regular fa-copy"></i> Copiar Código Code.gs
+                        </button>
+                    </div>
+                    <pre id="apps-script-code-block" class="bg-slate-900 text-emerald-300 p-3.5 rounded-xl text-[11px] font-mono overflow-x-auto leading-relaxed max-h-56">/**
+ * Backend Google Apps Script - Consejo Municipal de Protección Civil, GIR y Bomberos
+ * H. Ayuntamiento Constitucional de Tonatico, Estado de México (2025-2027)
+ */
+const ROOT_FOLDER_NAME = 'CONSEJO_MUNICIPAL_TONATICO_2025_2027';
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const rootFolder = getOrCreateFolder_(DriveApp.getRootFolder(), ROOT_FOLDER_NAME);
+    const safeFolio = (data.folio || 'SIN_FOLIO').replace(/[^a-zA-Z0-9_-]/g, '_');
+    const sessionFolder = getOrCreateFolder_(rootFolder, safeFolio);
+
+    // Guardar ficha JSON de metadatos y acuerdos
+    sessionFolder.createFile(
+      safeFolio + '_Expediente.json',
+      JSON.stringify(data.sessionMeta, null, 2),
+      MimeType.PLAIN_TEXT
+    );
+
+    // Guardar archivos binarios (Acta PDF y anexos) enviados en Base64
+    const savedUrls = [];
+    if (Array.isArray(data.files)) {
+      data.files.forEach(function(f) {
+        if (f.base64) {
+          const decoded = Utilities.base64Decode(f.base64);
+          const blob = Utilities.newBlob(decoded, f.mimeType || 'application/octet-stream', f.name);
+          const created = sessionFolder.createFile(blob);
+          savedUrls.push({ name: f.name, url: created.getUrl() });
+        }
+      });
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, folderUrl: sessionFolder.getUrl(), files: savedUrls }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function getOrCreateFolder_(parent, name) {
+  const iter = parent.getFoldersByName(name);
+  return iter.hasNext() ? iter.next() : parent.createFolder(name);
+}</pre>
                 </div>
             </div>
         </div>
@@ -594,7 +743,7 @@
                     Cancelar
                 </button>
                 <button id="confirm-accept-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm">
-                    Eliminar
+                    Confirmar
                 </button>
             </div>
         </div>
@@ -603,240 +752,234 @@
     <script>
         /**
          * ============================================================================
-         * ESTADO Y DATOS INICIALES (PERSISTENCIA EN LOCALSTORAGE + BLOB URLS EN MEMORIA)
+         * ESTADO Y DATOS EXCLUSIVOS CMPC-GIRyB TONATICO, ESTADO DE MÉXICO (2025-2027)
          * ============================================================================
          */
-        const STORAGE_KEY = 'cmpc_sesiones_acuerdos_v1';
+        const STORAGE_KEY = 'cmpc_tonatico_sesiones_2025_2027_v1';
+        const DRIVE_URL_KEY = 'cmpc_tonatico_apps_script_url_v1';
 
         // Mapa temporal en memoria para archivos reales subidos en la sesión actual del navegador
         const runtimeBlobRegistry = new Map();
 
-        // Datos de ejemplo realistas precargados
+        // Datos base institucionales exclusivos de Tonatico, Estado de México
         const DEFAULT_SESSIONS = [
             {
-                id: 'ses-101',
-                folio: 'CMPC-2026-001',
-                municipality: 'Centro / Capital',
-                type: 'Instalación',
-                date: '2026-01-15',
+                id: 'ses-ton-01',
+                folio: 'CMPC-GIRyBT/CONSEJO/2026/001',
+                sessionNumber: 'Primera Sesión Ordinaria 2026',
+                type: 'Ordinaria',
+                date: '2026-01-22',
                 time: '10:00',
-                location: 'Salón de Cabildo, Palacio Municipal',
-                topic: 'Sesión Solemne de Instalación y Toma de Protesta del Consejo Municipal de Protección Civil 2026',
-                quorumPresent: 22,
-                quorumTotal: 22,
+                location: 'Salón de Cabildos, Palacio Municipal de Tonatico',
+                topic: 'Aprobación del Programa Anual de Trabajo 2026 y Protocolo Preventivo para el Operativo de Feria y Peregrinaciones',
+                quorumPresent: 17,
+                quorumTotal: 18,
                 files: [
                     {
-                        id: 'f-101-1',
-                        name: 'Acta_Instalacion_CMPC_2026.pdf',
+                        id: 'f-ton-01-1',
+                        name: 'Acta_1ra_Sesion_Ordinaria_CMPC_Tonatico_2026.pdf',
                         category: 'acta',
                         ext: 'pdf',
-                        size: '2.4 MB',
-                        simulatedPages: 8,
-                        summary: 'Acta constitutiva firmada por el Presidente Municipal, Coordinación de Protección Civil, Comandancia de Bomberos y vocales.'
+                        size: '2.6 MB',
+                        simulatedPages: 9,
+                        summary: 'Acta oficial suscrita por la Presidencia del Consejo Municipal, Secretaría Técnica (CMPC-GIRyB) y titulares de las dependencias integrantes del Ayuntamiento de Tonatico.'
                     },
                     {
-                        id: 'f-101-2',
-                        name: 'Lista_Asistencia_Firmada.xlsx',
+                        id: 'f-ton-01-2',
+                        name: 'Lista_Asistencia_Consejo_Tonatico_Ene2026.xlsx',
                         category: 'other',
                         ext: 'xlsx',
-                        size: '415 KB',
-                        summary: 'Registro nominal de los 22 integrantes titulares y suplentes del Consejo Municipal.'
+                        size: '380 KB',
+                        summary: 'Registro nominal de asistencia y firmas autógrafas de los 17 integrantes presentes del Consejo Municipal de Protección Civil de Tonatico.'
                     },
                     {
-                        id: 'f-101-3',
-                        name: 'Evidencia_Fotografica_Instalacion.jpg',
+                        id: 'f-ton-01-3',
+                        name: 'Convocatoria_y_Orden_del_Dia_001.pdf',
                         category: 'other',
-                        ext: 'jpg',
-                        size: '3.1 MB',
-                        summary: 'Memoria gráfica oficial de la toma de protesta del Consejo Municipal de Protección Civil y Bomberos.'
+                        ext: 'pdf',
+                        size: '640 KB',
+                        simulatedPages: 3,
+                        summary: 'Convocatoria oficial emitida por la Secretaría del Ayuntamiento y la Coordinación Municipal de Protección Civil.'
                     }
                 ],
                 agreements: [
                     {
-                        id: 'agr-101-1',
-                        description: 'Integrar las Comisiones Permanentes de Fenómenos Hidrometeorológicos, Incendios y Atención Prehospitalaria.',
-                        responsible: 'Secretaría Técnica / Coordinación PC',
-                        dueDate: '2026-02-05',
+                        id: 'agr-ton-01-1',
+                        code: 'ACU-CMPC-01/2026',
+                        description: 'Implementar el puesto de mando unificado y células de atención prehospitalaria en el primer cuadro y zona comercial durante eventos masivos en Tonatico.',
+                        responsible: 'Coordinación Municipal de Protección Civil, GIR y Bomberos',
+                        dueDate: '2026-02-10',
                         status: 'Cumplido'
                     },
                     {
-                        id: 'agr-101-2',
-                        description: 'Actualizar el directorio de enlaces operativos de emergencias 24/7 entre Bomberos, Seguridad Pública y Salud.',
-                        responsible: 'Comandancia de Bomberos',
+                        id: 'agr-ton-01-2',
+                        code: 'ACU-CMPC-02/2026',
+                        description: 'Realizar verificación de instalaciones eléctricas, gas L.P. y rutas de evacuación en puestos semifijos y establecimientos turísticos.',
+                        responsible: 'Dirección de Turismo y Cultura (Pueblo Mágico)',
                         dueDate: '2026-02-15',
                         status: 'Cumplido'
                     }
                 ]
             },
             {
-                id: 'ses-102',
-                folio: 'CMPC-2026-002',
-                municipality: 'Norte / Sierra',
-                type: 'Ordinaria',
-                date: '2026-03-10',
-                time: '11:30',
-                location: 'Base Regional de Bomberos y Protección Civil',
-                topic: 'Primera Sesión Ordinaria: Programa Especial de Prevención y Combate de Incendios Forestales (Temporada de Estiaje)',
-                quorumPresent: 19,
-                quorumTotal: 21,
+                id: 'ses-ton-02',
+                folio: 'CMPC-GIRyBT/CONSEJO/2026/002',
+                sessionNumber: 'Primera Sesión Extraordinaria (Estiaje)',
+                type: 'Extraordinaria',
+                date: '2026-03-18',
+                time: '11:00',
+                location: 'Sala de Juntas CMPC-GIRyB (Av. Sebastián Lealva esq. Alfredo del Mazo Vélez)',
+                topic: 'Estrategia Municipal de Prevención y Combate de Incendios Forestales y Pastizales en Ejidos y Barrancas de Tonatico',
+                quorumPresent: 16,
+                quorumTotal: 18,
                 files: [
                     {
-                        id: 'f-102-1',
-                        name: 'Acta_1ra_Sesion_Ordinaria_Estiaje.pdf',
+                        id: 'f-ton-02-1',
+                        name: 'Acta_1ra_Extraordinaria_Estiaje_Tonatico_2026.pdf',
                         category: 'acta',
                         ext: 'pdf',
-                        size: '3.1 MB',
-                        simulatedPages: 12,
-                        summary: 'Acuerdos de apertura de brechas cortafuego, estado de fuerza de brigadas forestales y equipamiento de carros motobomba.'
+                        size: '3.2 MB',
+                        simulatedPages: 11,
+                        summary: 'Acuerdos de coordinación con PROBOSQUE, brigadas comunales de Tonatico, apertura de brechas cortafuego y estado de fuerza de unidades de Bomberos.'
                     },
                     {
-                        id: 'f-102-2',
-                        name: 'Mapa_Zonas_Criticas_Incendios.pdf',
-                        category: 'other',
-                        ext: 'pdf',
-                        size: '5.8 MB',
-                        simulatedPages: 4,
-                        summary: 'Cartografía municipal de polígonos de interfaz urbano-forestal prioritarios.'
-                    },
-                    {
-                        id: 'f-102-3',
-                        name: 'Presentacion_Estado_Fuerza_Bomberos.pptx',
+                        id: 'f-ton-02-2',
+                        name: 'Presentacion_Mapa_Riesgo_Incendios_Tonatico.pptx',
                         category: 'other',
                         ext: 'pptx',
-                        size: '6.2 MB',
-                        summary: 'Inventario de unidades, equipo de protección personal (EPP) y radios de comunicación.'
+                        size: '5.4 MB',
+                        summary: 'Diagnóstico georreferenciado de zonas susceptibles a incendios en barrancas colindantes con Ixtapan de la Sal y Zumpahuacán.'
+                    },
+                    {
+                        id: 'f-ton-02-3',
+                        name: 'Evidencia_Fotografica_Sesion_CMPC_002.jpg',
+                        category: 'other',
+                        ext: 'jpg',
+                        size: '2.8 MB',
+                        summary: 'Memoria fotográfica de la sesión celebrada en las instalaciones de la Coordinación Municipal de Protección Civil y Bomberos.'
                     }
                 ],
                 agreements: [
                     {
-                        id: 'agr-102-1',
-                        description: 'Ejecutar 18 km de brechas cortafuego y líneas negras en ejidos colindantes a la reserva forestal.',
-                        responsible: 'Brigada Forestal PC y Ecología',
-                        dueDate: '2026-04-15',
+                        id: 'agr-ton-02-1',
+                        code: 'ACU-CMPC-03/2026',
+                        description: 'Ejecutar jornadas preventivas de limpieza y apertura de brechas cortafuego en parajes prioritarios del municipio de Tonatico.',
+                        responsible: 'Dirección de Servicios Públicos',
+                        dueDate: '2026-04-20',
                         status: 'Cumplido'
                     },
                     {
-                        id: 'agr-102-2',
-                        description: 'Realizar campaña de difusión sobre prohibición de quemas agrícolas sin aviso previo.',
-                        responsible: 'Comunicación Social y Desarrollo Rural',
-                        dueDate: '2026-04-30',
+                        id: 'agr-ton-02-2',
+                        code: 'ACU-CMPC-04/2026',
+                        description: 'Mantener estado de fuerza activo 24/7 con pipa cisterna y unidad de ataque rápido para respuesta inmediata ante quemas agrícolas.',
+                        responsible: 'Coordinación Municipal de Protección Civil, GIR y Bomberos',
+                        dueDate: '2026-05-30',
+                        status: 'Cumplido'
+                    }
+                ]
+            },
+            {
+                id: 'ses-ton-03',
+                folio: 'CMPC-GIRyBT/CONSEJO/2026/003',
+                sessionNumber: 'Segunda Sesión Ordinaria (Lluvias)',
+                type: 'Ordinaria',
+                date: '2026-05-26',
+                time: '10:30',
+                location: 'Salón de Cabildos, Palacio Municipal de Tonatico',
+                topic: 'Plan Operativo para Temporada de Lluvias y Fenómenos Hidrometeorológicos 2026, Desazolve y Refugios Temporales en Tonatico',
+                quorumPresent: 18,
+                quorumTotal: 18,
+                files: [
+                    {
+                        id: 'f-ton-03-1',
+                        name: 'Acta_2da_Ordinaria_Temporada_Lluvias_Tonatico_2026.pdf',
+                        category: 'acta',
+                        ext: 'pdf',
+                        size: '3.5 MB',
+                        simulatedPages: 14,
+                        summary: 'Validación del padrón de Refugios Temporales de Tonatico (Auditorio Municipal y Casas Ejidales) y calendario de desazolve de drenajes y barrancas.'
+                    },
+                    {
+                        id: 'f-ton-03-2',
+                        name: 'Cedulas_Refugios_Temporales_Tonatico_2026.xlsx',
+                        category: 'other',
+                        ext: 'xlsx',
+                        size: '490 KB',
+                        summary: 'Fichas técnicas de capacidad, servicios sanitarios, accesibilidad y responsables asignados por el Sistema Municipal DIF Tonatico.'
+                    }
+                ],
+                agreements: [
+                    {
+                        id: 'agr-ton-03-1',
+                        code: 'ACU-CMPC-05/2026',
+                        description: 'Concluir el desazolve preventivo de alcantarillas, rejillas pluviales y puntos críticos de encharcamiento en cabecera municipal y comunidades.',
+                        responsible: 'Dirección de Obras Públicas y Desarrollo Urbano',
+                        dueDate: '2026-06-25',
                         status: 'Cumplido'
                     },
                     {
-                        id: 'agr-102-3',
-                        description: 'Adquisición de 15 equipos autónomos de respiración y herramientas forestales McLeod.',
-                        responsible: 'Tesorería Municipal / Oficialía Mayor',
-                        dueDate: '2026-05-20',
+                        id: 'agr-ton-03-2',
+                        code: 'ACU-CMPC-06/2026',
+                        description: 'Habilitar y verificar el inventario de insumos asistenciales en el Auditorio Municipal como Refugio Temporal de primera respuesta.',
+                        responsible: 'Sistema Municipal DIF Tonatico',
+                        dueDate: '2026-07-10',
+                        status: 'En Proceso'
+                    },
+                    {
+                        id: 'agr-ton-03-3',
+                        code: 'ACU-CMPC-07/2026',
+                        description: 'Establecer rondines de monitoreo hidrológico en pasos a desnivel y cauces durante tormentas severas.',
+                        responsible: 'Dirección de Seguridad Pública y Tránsito Municipal',
+                        dueDate: '2026-08-15',
                         status: 'En Proceso'
                     }
                 ]
             },
             {
-                id: 'ses-103',
-                folio: 'CMPC-2026-003',
-                municipality: 'Costa / Puerto',
-                type: 'Extraordinaria',
-                date: '2026-05-28',
-                time: '09:00',
-                location: 'Centro de Operaciones de Emergencia (COE Municipal)',
-                topic: 'Sesión Extraordinaria: Plan Operativo para Temporada de Lluvias y Ciclones Tropicales 2026 y Habilitación de Refugios Temporales',
-                quorumPresent: 24,
-                quorumTotal: 24,
+                id: 'ses-ton-04',
+                folio: 'CMPC-GIRyBT/CONSEJO/2026/004',
+                sessionNumber: 'Tercera Sesión Ordinaria (Pueblo Mágico)',
+                type: 'Ordinaria',
+                date: '2026-09-14',
+                time: '12:00',
+                location: 'Auditorio Municipal de Tonatico',
+                topic: 'Actualización del Programa Municipal de Protección Civil con Enfoque Turístico (Pueblo Mágico) y Coordinación del Simulacro Nacional 2026',
+                quorumPresent: 17,
+                quorumTotal: 18,
                 files: [
                     {
-                        id: 'f-103-1',
-                        name: 'Acta_Extraordinaria_Lluvias_Ciclones_2026.pdf',
+                        id: 'f-ton-04-1',
+                        name: 'Acta_3ra_Ordinaria_Pueblo_Magico_Simulacro_2026.pdf',
                         category: 'acta',
                         ext: 'pdf',
                         size: '2.9 MB',
                         simulatedPages: 10,
-                        summary: 'Declaratoria de alerta preventiva, validación de 14 refugios temporales y protocolo de desazolve de cauces.'
+                        summary: 'Protocolos de seguridad turística en balnearios, grutas y zona centro de Tonatico; evaluación del Simulacro Nacional en inmuebles públicos.'
                     },
                     {
-                        id: 'f-103-2',
-                        name: 'Padron_Refugios_Temporales_Validados.xlsx',
-                        category: 'other',
-                        ext: 'xlsx',
-                        size: '520 KB',
-                        summary: 'Cédulas de evaluación estructural, capacidad de alojamiento y servicios básicos de los 14 refugios.'
-                    },
-                    {
-                        id: 'f-103-3',
-                        name: 'Oficio_Notificacion_Comite_Estatal.docx',
+                        id: 'f-ton-04-2',
+                        name: 'Oficio_Remision_Coordinacion_General_PC_Edomex.docx',
                         category: 'other',
                         ext: 'docx',
-                        size: '280 KB',
-                        summary: 'Oficio de remisión del Plan Hidrometeorológico Municipal a la Coordinación Estatal de Protección Civil.'
+                        size: '310 KB',
+                        summary: 'Oficio institucional de entrega de avances del Programa Municipal ante la Coordinación General de Protección Civil del Estado de México.'
                     }
                 ],
                 agreements: [
                     {
-                        id: 'agr-103-1',
-                        description: 'Concluir el desazolve preventivo en los 6 arroyos de respuesta rápida y bocas de tormenta del primer cuadro.',
-                        responsible: 'Obras Públicas y Servicios Generales',
-                        dueDate: '2026-06-20',
+                        id: 'agr-ton-04-1',
+                        code: 'ACU-CMPC-08/2026',
+                        description: 'Capacitar a brigadas internas de hoteles, balnearios y prestadores de servicios turísticos de Tonatico en primeros auxilios y evacuación.',
+                        responsible: 'Coordinación Municipal de Protección Civil, GIR y Bomberos',
+                        dueDate: '2026-10-30',
                         status: 'Cumplido'
                     },
                     {
-                        id: 'agr-103-2',
-                        description: 'Equipar con colchonetas, cobijas y botiquines los 4 refugios temporales de primera respuesta.',
-                        responsible: 'Sistema DIF Municipal',
-                        dueDate: '2026-07-01',
-                        status: 'En Proceso'
-                    },
-                    {
-                        id: 'agr-103-3',
-                        description: 'Instalar sensores de nivel de agua y alarmas comunitarias en colonias con historial de inundación.',
-                        responsible: 'Coordinación Municipal de PC',
-                        dueDate: '2026-07-15',
-                        status: 'Pendiente'
-                    }
-                ]
-            },
-            {
-                id: 'ses-104',
-                folio: 'CMPC-2026-004',
-                municipality: 'Sur / Valle',
-                type: 'Ordinaria',
-                date: '2026-09-12',
-                time: '12:00',
-                location: 'Auditorio Casa de la Cultura',
-                topic: 'Segunda Sesión Ordinaria: Coordinación del Simulacro Nacional 2026 y Actualización del Atlas Municipal de Riesgos',
-                quorumPresent: 17,
-                quorumTotal: 20,
-                files: [
-                    {
-                        id: 'f-104-1',
-                        name: 'Acta_2da_Ordinaria_Simulacro_Atlas.pdf',
-                        category: 'acta',
-                        ext: 'pdf',
-                        size: '1.9 MB',
-                        simulatedPages: 7,
-                        summary: 'Evaluación de hipótesis de sismo magnitud 7.2, registro de inmuebles participantes y avances del Atlas de Riesgos.'
-                    },
-                    {
-                        id: 'f-104-2',
-                        name: 'Programa_Interno_PC_Edificios_Publicos.pdf',
-                        category: 'other',
-                        ext: 'pdf',
-                        size: '1.4 MB',
-                        simulatedPages: 5,
-                        summary: 'Cronograma de dictámenes estructurales y capacitación de brigadas multifuncionales.'
-                    }
-                ],
-                agreements: [
-                    {
-                        id: 'agr-104-1',
-                        description: 'Registrar al 100% de las dependencias municipales y planteles educativos en la plataforma del Simulacro Nacional.',
-                        responsible: 'Departamento de Capacitación PC',
-                        dueDate: '2026-09-18',
-                        status: 'Cumplido'
-                    },
-                    {
-                        id: 'agr-104-2',
-                        description: 'Entregar capa georreferenciada de zonas de deslizamiento de laderas para integración al Atlas Municipal.',
-                        responsible: 'Dirección de Planeación y Catastro',
-                        dueDate: '2026-11-30',
+                        id: 'agr-ton-04-2',
+                        code: 'ACU-CMPC-09/2026',
+                        description: 'Digitalizar en el portal municipal el padrón de inmuebles con Programa Interno de Protección Civil vigente.',
+                        responsible: 'Simplificación y Digitalización',
+                        dueDate: '2026-12-15',
                         status: 'Pendiente'
                     }
                 ]
@@ -845,16 +988,17 @@
 
         let sessions = [];
         let activeTab = 'sessions';
-        let stagedFiles = []; // Archivos en el modal de creación/edición
+        let stagedFiles = [];
         let currentViewerSession = null;
         let currentViewerFile = null;
 
         /**
-         * Inicialización de la aplicación
+         * Inicialización de la aplicación exclusiva de Tonatico
          */
         document.addEventListener('DOMContentLoaded', () => {
             loadSessionsFromStorage();
-            populateMunicipalityFilter();
+            updateDriveBadgeUI();
+            populateDepartmentFilter();
             renderAll();
         });
 
@@ -875,7 +1019,6 @@
 
         function saveSessionsToStorage() {
             try {
-                // Guardamos metadatos persistentes (las URLs blob en memoria se reconstruyen o mantienen en runtimeBlobRegistry)
                 const serializable = sessions.map(s => ({
                     ...s,
                     files: s.files.map(f => ({
@@ -897,35 +1040,160 @@
 
         function restoreDemoData() {
             openConfirmModal(
-                'Restaurar Datos de Ejemplo',
-                '¿Deseas restaurar las 4 sesiones institucionales de ejemplo? Se reemplazarán los cambios actuales.',
+                'Restaurar Sesiones Base de Tonatico 2026',
+                '¿Deseas restaurar las 4 sesiones oficiales de ejemplo del Consejo Municipal de Protección Civil de Tonatico? Se reemplazarán los registros actuales.',
                 () => {
                     sessions = JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
                     saveSessionsToStorage();
-                    populateMunicipalityFilter();
+                    populateDepartmentFilter();
                     renderAll();
-                    showToast('Datos institucionales de ejemplo restaurados correctamente.', 'success');
+                    showToast('Sesiones oficiales de Tonatico restauradas correctamente.', 'success');
                 }
             );
         }
 
         /**
          * ============================================================================
-         * CÁLCULO DE KPIs Y FILTRADO
+         * CONFIGURACIÓN GOOGLE APPS SCRIPT / GOOGLE DRIVE
          * ============================================================================
          */
-        function populateMunicipalityFilter() {
-            const select = document.getElementById('filter-municipality');
+        function getAppsScriptUrl() {
+            return localStorage.getItem(DRIVE_URL_KEY) || '';
+        }
+
+        function updateDriveBadgeUI() {
+            const url = getAppsScriptUrl();
+            const badge = document.getElementById('drive-status-badge');
+            if (url) {
+                badge.className = 'cursor-pointer px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition';
+                badge.innerHTML = '<i class="fa-solid fa-cloud-check mr-1 text-[10px]"></i>Drive Tonatico Conectado';
+            } else {
+                badge.className = 'cursor-pointer px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-amberInst-100 text-amberInst-600 hover:bg-amber-200 transition';
+                badge.innerHTML = '<i class="fa-solid fa-hard-drive mr-1 text-[10px]"></i>Modo Local (Configurar Drive)';
+            }
+        }
+
+        function openDriveConfigModal() {
+            document.getElementById('apps-script-url-input').value = getAppsScriptUrl();
+            document.getElementById('drive-config-modal').classList.remove('hidden');
+        }
+
+        function closeDriveConfigModal() {
+            document.getElementById('drive-config-modal').classList.add('hidden');
+        }
+
+        function saveDriveConfig() {
+            const val = document.getElementById('apps-script-url-input').value.trim();
+            if (val && !val.startsWith('https://script.google.com/')) {
+                showToast('La URL debe comenzar con https://script.google.com/...', 'error');
+                return;
+            }
+            if (val) {
+                localStorage.setItem(DRIVE_URL_KEY, val);
+                showToast('Conexión con Google Drive CMPC Tonatico guardada.', 'success');
+            } else {
+                localStorage.removeItem(DRIVE_URL_KEY);
+                showToast('Operando en modo local sin conexión externa.', 'info');
+            }
+            updateDriveBadgeUI();
+            closeDriveConfigModal();
+        }
+
+        function clearDriveConfig() {
+            localStorage.removeItem(DRIVE_URL_KEY);
+            document.getElementById('apps-script-url-input').value = '';
+            updateDriveBadgeUI();
+            showToast('URL de Apps Script desconectada. Modo local activo.', 'info');
+        }
+
+        function copyAppsScriptCode() {
+            const codeText = document.getElementById('apps-script-code-block').innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = codeText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Código Code.gs copiado al portapapeles.', 'success');
+            } catch (e) {
+                showToast('No se pudo copiar automáticamente.', 'error');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        async function syncSessionToGoogleDrive(sessionObj) {
+            const scriptUrl = getAppsScriptUrl();
+            if (!scriptUrl) return;
+
+            try {
+                showToast('Sincronizando expediente con Google Drive de Tonatico...', 'info');
+                const filesPayload = [];
+
+                for (const f of sessionObj.files) {
+                    const runtimeEntry = runtimeBlobRegistry.get(f.id);
+                    if (runtimeEntry && runtimeEntry.fileObj) {
+                        const base64Data = await fileToBase64(runtimeEntry.fileObj);
+                        filesPayload.push({
+                            name: f.name,
+                            mimeType: runtimeEntry.mimeType,
+                            base64: base64Data
+                        });
+                    }
+                }
+
+                await fetch(scriptUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        folio: sessionObj.folio,
+                        sessionMeta: sessionObj,
+                        files: filesPayload
+                    })
+                });
+
+                showToast(`Expediente ${sessionObj.folio} enviado a Google Drive.`, 'success');
+            } catch (err) {
+                console.error('Error al sincronizar con Apps Script:', err);
+                showToast('Guardado localmente, pero hubo un error al enviar a Google Drive.', 'error');
+            }
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const res = reader.result.split(',')[1];
+                    resolve(res);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /**
+         * ============================================================================
+         * CÁLCULO DE KPIs Y FILTRADO (EXCLUSIVO TONATICO)
+         * ============================================================================
+         */
+        function populateDepartmentFilter() {
+            const select = document.getElementById('filter-department');
             const currentVal = select.value;
-            const uniqueMunis = [...new Set(sessions.map(s => s.municipality))].sort();
-            select.innerHTML = '<option value="">Todos los municipios</option>';
-            uniqueMunis.forEach(m => {
+            const depts = new Set();
+            sessions.forEach(s => {
+                s.agreements.forEach(a => {
+                    if (a.responsible) depts.add(a.responsible);
+                });
+            });
+            const sortedDepts = [...depts].sort();
+            select.innerHTML = '<option value="">Todas las dependencias</option>';
+            sortedDepts.forEach(d => {
                 const opt = document.createElement('option');
-                opt.value = m;
-                opt.textContent = m;
+                opt.value = d;
+                opt.textContent = d;
                 select.appendChild(opt);
             });
-            if (uniqueMunis.includes(currentVal)) {
+            if (sortedDepts.includes(currentVal)) {
                 select.value = currentVal;
             }
         }
@@ -941,15 +1209,18 @@
 
         function getFilteredSessions() {
             const q = document.getElementById('search-input').value.trim().toLowerCase();
-            const muni = document.getElementById('filter-municipality').value;
+            const dept = document.getElementById('filter-department').value;
             const type = document.getElementById('filter-type').value;
             const quarter = document.getElementById('filter-quarter').value;
             const status = document.getElementById('filter-status').value;
 
             return sessions.filter(s => {
-                if (muni && s.municipality !== muni) return false;
                 if (type && s.type !== type) return false;
                 if (quarter && getQuarterFromDate(s.date) !== quarter) return false;
+                if (dept) {
+                    const hasDept = s.agreements.some(a => a.responsible === dept);
+                    if (!hasDept) return false;
+                }
                 if (status) {
                     const hasMatchingAgreement = s.agreements.some(a => a.status === status);
                     if (!hasMatchingAgreement) return false;
@@ -957,10 +1228,11 @@
                 if (q) {
                     const inSession =
                         s.folio.toLowerCase().includes(q) ||
-                        s.municipality.toLowerCase().includes(q) ||
+                        (s.sessionNumber || '').toLowerCase().includes(q) ||
                         s.topic.toLowerCase().includes(q) ||
                         s.location.toLowerCase().includes(q);
                     const inAgreements = s.agreements.some(a =>
+                        (a.code || '').toLowerCase().includes(q) ||
                         a.description.toLowerCase().includes(q) ||
                         a.responsible.toLowerCase().includes(q)
                     );
@@ -977,7 +1249,7 @@
 
         function resetFilters() {
             document.getElementById('search-input').value = '';
-            document.getElementById('filter-municipality').value = '';
+            document.getElementById('filter-department').value = '';
             document.getElementById('filter-type').value = '';
             document.getElementById('filter-quarter').value = '';
             document.getElementById('filter-status').value = '';
@@ -986,8 +1258,8 @@
 
         function updateKPIs(filteredSessions) {
             const totalSessions = filteredSessions.length;
-            const uniqueMunis = new Set(filteredSessions.map(s => s.municipality)).size;
 
+            let totalQuorumRatio = 0;
             let pdfCount = 0;
             let totalFiles = 0;
             let totalAgreements = 0;
@@ -996,6 +1268,9 @@
             let pending = 0;
 
             filteredSessions.forEach(s => {
+                if (s.quorumTotal > 0) {
+                    totalQuorumRatio += (s.quorumPresent / s.quorumTotal);
+                }
                 totalFiles += s.files.length;
                 pdfCount += s.files.filter(f => f.ext === 'pdf').length;
                 s.agreements.forEach(a => {
@@ -1006,12 +1281,13 @@
                 });
             });
 
+            const avgQuorum = totalSessions > 0 ? Math.round((totalQuorumRatio / totalSessions) * 100) : 0;
             const progressPct = totalAgreements > 0 ? Math.round((completed / totalAgreements) * 100) : 0;
 
             document.getElementById('kpi-sessions').textContent = totalSessions;
-            document.getElementById('kpi-municipalities').textContent = `${uniqueMunis} municipio${uniqueMunis === 1 ? '' : 's'}`;
+            document.getElementById('kpi-quorum-avg').textContent = `Quórum ${avgQuorum}%`;
             document.getElementById('kpi-pdfs').textContent = pdfCount;
-            document.getElementById('kpi-total-files').textContent = `${totalFiles} doc${totalFiles === 1 ? '' : 's'}. totales`;
+            document.getElementById('kpi-total-files').textContent = `${totalFiles} archivo${totalFiles === 1 ? '' : 's'}`;
             document.getElementById('kpi-agreements').textContent = totalAgreements;
             document.getElementById('kpi-completed').textContent = completed;
             document.getElementById('kpi-pending').textContent = pending;
@@ -1019,14 +1295,13 @@
             document.getElementById('kpi-progress-text').textContent = `${progressPct}%`;
             document.getElementById('kpi-progress-bar').style.width = `${progressPct}%`;
 
-            // Tab badges
             document.getElementById('badge-sessions-count').textContent = totalSessions;
             document.getElementById('badge-agreements-count').textContent = totalAgreements;
         }
 
         /**
          * ============================================================================
-         * RENDERIZADO DE VISTAS (SESIONES Y TABLA GLOBAL DE ACUERDOS)
+         * RENDERIZADO DE VISTAS (SESIONES Y MATRIZ GLOBAL DE ACUERDOS)
          * ============================================================================
          */
         function switchTab(tab) {
@@ -1071,7 +1346,7 @@
                 case 'Instalación':
                     return 'bg-navy-100 text-navy-900 border-navy-200';
                 case 'Extraordinaria':
-                    return 'bg-amberInst-100 text-amberInst-600 border-amber-300';
+                    return 'bg-pcOrange-100 text-pcOrange-600 border-orange-300';
                 case 'Permanente':
                     return 'bg-rose-100 text-rose-800 border-rose-300';
                 default:
@@ -1103,10 +1378,10 @@
                         <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
                             <i class="fa-solid fa-folder-open text-2xl"></i>
                         </div>
-                        <h3 class="text-base font-bold text-slate-800">No se encontraron sesiones</h3>
+                        <h3 class="text-base font-bold text-slate-800">No se encontraron sesiones del Consejo de Tonatico</h3>
                         <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">No hay registros que coincidan con los filtros seleccionados o aún no se han dado de alta sesiones.</p>
                         <button onclick="openSessionModal()" class="mt-4 px-4 py-2 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition">
-                            <i class="fa-solid fa-plus mr-1.5"></i>Registrar Primera Sesión
+                            <i class="fa-solid fa-plus mr-1.5"></i>Registrar Nueva Sesión
                         </button>
                     </div>
                 `;
@@ -1128,10 +1403,10 @@
                             <i class="fa-solid ${cfg.icon} ${cfg.color} text-sm shrink-0"></i>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5">
-                                    <span class="text-xs font-semibold text-slate-800 truncate max-w-[180px] sm:max-w-[230px] group-hover:text-navy-900">${escapeHtml(file.name)}</span>
-                                    ${isActa ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.2 rounded bg-rose-600 text-white shrink-0">Acta</span>' : ''}
+                                    <span class="text-xs font-semibold text-slate-800 truncate max-w-[180px] sm:max-w-[240px] group-hover:text-navy-900">${escapeHtml(file.name)}</span>
+                                    ${isActa ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.2 rounded bg-rose-600 text-white shrink-0">Acta PDF</span>' : ''}
                                 </div>
-                                <span class="block text-[10px] text-slate-500">${file.size} • Clic para ver</span>
+                                <span class="block text-[10px] text-slate-500">${file.size} • Clic para abrir</span>
                             </div>
                         </button>
                     `;
@@ -1140,11 +1415,11 @@
                 const agreementsPreviewHtml = session.agreements.map((agr, idx) => `
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
                         <div class="flex items-start gap-2.5 min-w-0">
-                            <span class="text-xs font-bold text-navy-900 bg-navy-100 px-2 py-0.5 rounded-md shrink-0 mt-0.5">#${idx + 1}</span>
+                            <span class="text-[11px] font-mono font-bold text-navy-900 bg-navy-100 px-2 py-0.5 rounded-md shrink-0 mt-0.5">${escapeHtml(agr.code || ('ACU-' + (idx + 1)))}</span>
                             <div class="min-w-0">
                                 <p class="text-xs sm:text-sm font-medium text-slate-800 leading-snug">${escapeHtml(agr.description)}</p>
                                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-slate-500">
-                                    <span><i class="fa-solid fa-user-tie mr-1 text-slate-400"></i>${escapeHtml(agr.responsible)}</span>
+                                    <span><i class="fa-solid fa-building-user mr-1 text-navy-800"></i><strong>Responsable:</strong> ${escapeHtml(agr.responsible)}</span>
                                     <span><i class="fa-regular fa-calendar mr-1 text-slate-400"></i>Límite: ${formatDateEs(agr.dueDate)}</span>
                                 </div>
                             </div>
@@ -1168,17 +1443,14 @@
                             <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
                                 <div class="space-y-1.5">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-navy-900 text-white">
+                                        <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-extrabold tracking-wide bg-navy-900 text-white">
                                             ${escapeHtml(session.folio)}
                                         </span>
                                         <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${getSessionTypeBadge(session.type)}">
-                                            Sesión ${escapeHtml(session.type)}
-                                        </span>
-                                        <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
-                                            <i class="fa-solid fa-location-dot text-navy-800 mr-1"></i>${escapeHtml(session.municipality)}
+                                            ${escapeHtml(session.sessionNumber || ('Sesión ' + session.type))}
                                         </span>
                                         ${hasActaPdf
-                                            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-check-circle mr-1"></i>Acta PDF Cargada</span>'
+                                            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-check-circle mr-1"></i>Acta PDF Integrada</span>'
                                             : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amberInst-100 text-amberInst-600"><i class="fa-solid fa-clock mr-1"></i>Acta Pendiente</span>'
                                         }
                                     </div>
@@ -1187,8 +1459,8 @@
                                     </h3>
                                     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
                                         <span><i class="fa-regular fa-calendar-check text-navy-800 mr-1"></i>${formatDateEs(session.date)} • ${session.time} hrs</span>
-                                        <span><i class="fa-solid fa-building-columns text-navy-800 mr-1"></i>${escapeHtml(session.location)}</span>
-                                        <span><i class="fa-solid fa-users text-navy-800 mr-1"></i>Quórum: <strong>${session.quorumPresent}/${session.quorumTotal}</strong> integrantes</span>
+                                        <span><i class="fa-solid fa-location-dot text-pcOrange-600 mr-1"></i>${escapeHtml(session.location)}</span>
+                                        <span><i class="fa-solid fa-users text-navy-800 mr-1"></i>Quórum: <strong>${session.quorumPresent}/${session.quorumTotal}</strong> consejeros</span>
                                     </div>
                                 </div>
 
@@ -1198,7 +1470,7 @@
                                         <button onclick="openViewerModal('${session.id}', '${session.files[0].id}')"
                                             class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
                                             <i class="fa-solid fa-file-pdf"></i>
-                                            <span>Ver PDF / Adjuntos (${session.files.length})</span>
+                                            <span>Ver PDF / Anexos (${session.files.length})</span>
                                         </button>
                                     ` : ''}
                                     <button onclick="openSessionModal('${session.id}')"
@@ -1216,7 +1488,7 @@
                             <!-- Attached Documents Strip -->
                             <div class="pt-3 border-t border-slate-100">
                                 <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                                    <i class="fa-solid fa-paperclip text-navy-800"></i> Documentación Oficial del Expediente (${session.files.length})
+                                    <i class="fa-solid fa-paperclip text-navy-800"></i> Expediente Digital de la Sesión (${session.files.length} archivos)
                                 </p>
                                 ${session.files.length > 0
                                     ? `<div class="flex flex-wrap gap-2">${filesHtml}</div>`
@@ -1224,11 +1496,11 @@
                                 }
                             </div>
 
-                            <!-- Agreements Accordion / Summary -->
+                            <!-- Agreements Summary -->
                             <div class="pt-3 border-t border-slate-100">
                                 <div class="flex items-center justify-between mb-2.5">
                                     <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                                        <i class="fa-solid fa-list-check text-navy-800"></i> Acuerdos de la Sesión (${completedCount}/${totalAgr} cumplidos)
+                                        <i class="fa-solid fa-list-check text-navy-800"></i> Acuerdos Aprobados (${completedCount}/${totalAgr} cumplidos)
                                     </p>
                                     <div class="flex items-center gap-2">
                                         <div class="w-24 bg-slate-100 rounded-full h-1.5 overflow-hidden">
@@ -1250,11 +1522,13 @@
         function renderAgreementsTable(filteredSessions) {
             const tbody = document.getElementById('agreements-table-body');
             const statusFilter = document.getElementById('filter-status').value;
+            const deptFilter = document.getElementById('filter-department').value;
             const rows = [];
 
             filteredSessions.forEach(s => {
                 s.agreements.forEach(agr => {
                     if (statusFilter && agr.status !== statusFilter) return;
+                    if (deptFilter && agr.responsible !== deptFilter) return;
                     rows.push({ session: s, agreement: agr });
                 });
             });
@@ -1262,8 +1536,8 @@
             if (rows.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="7" class="py-10 text-center text-slate-500 text-sm">
-                            No se encontraron acuerdos con los criterios de búsqueda actuales.
+                        <td colspan="6" class="py-10 text-center text-slate-500 text-sm">
+                            No se encontraron acuerdos del Consejo de Tonatico con los filtros seleccionados.
                         </td>
                     </tr>
                 `;
@@ -1273,16 +1547,14 @@
             tbody.innerHTML = rows.map(({ session, agreement }) => `
                 <tr class="hover:bg-slate-50/80 transition">
                     <td class="py-3.5 px-4 align-top">
-                        <span class="inline-block px-2 py-0.5 rounded bg-navy-100 text-navy-900 font-bold text-xs">${escapeHtml(session.folio)}</span>
-                        <span class="block text-[11px] text-slate-500 mt-0.5">${formatDateEs(session.date)}</span>
-                    </td>
-                    <td class="py-3.5 px-4 align-top font-medium text-slate-700 text-xs sm:text-sm">
-                        ${escapeHtml(session.municipality)}
+                        <span class="inline-block px-2 py-0.5 rounded bg-navy-900 text-white font-mono font-bold text-xs">${escapeHtml(agreement.code || 'ACU-CMPC')}</span>
+                        <span class="block text-[11px] font-mono text-navy-800 mt-1">${escapeHtml(session.folio)}</span>
+                        <span class="block text-[11px] text-slate-500">${formatDateEs(session.date)}</span>
                     </td>
                     <td class="py-3.5 px-4 align-top text-slate-800 max-w-md">
                         <p class="font-medium leading-snug">${escapeHtml(agreement.description)}</p>
                     </td>
-                    <td class="py-3.5 px-4 align-top text-xs sm:text-sm text-slate-600">
+                    <td class="py-3.5 px-4 align-top text-xs sm:text-sm font-medium text-slate-700">
                         ${escapeHtml(agreement.responsible)}
                     </td>
                     <td class="py-3.5 px-4 align-top text-xs font-semibold text-slate-700 whitespace-nowrap">
@@ -1299,8 +1571,8 @@
                     <td class="py-3.5 px-4 align-top text-right no-print">
                         ${session.files.length > 0 ? `
                             <button onclick="openViewerModal('${session.id}', '${session.files[0].id}')"
-                                class="px-2.5 py-1.5 rounded-lg bg-navy-50 hover:bg-navy-100 text-navy-900 text-xs font-semibold transition" title="Ver expediente de la sesión">
-                                <i class="fa-solid fa-file-pdf text-rose-600 mr-1"></i>Acta
+                                class="px-2.5 py-1.5 rounded-lg bg-navy-50 hover:bg-navy-100 text-navy-900 text-xs font-semibold transition" title="Abrir Acta PDF">
+                                <i class="fa-solid fa-file-pdf text-rose-600 mr-1"></i>Ver Acta
                             </button>
                         ` : '<span class="text-xs text-slate-400">Sin acta</span>'}
                     </td>
@@ -1316,12 +1588,12 @@
             agr.status = newStatus;
             saveSessionsToStorage();
             renderAll();
-            showToast(`Acuerdo actualizado a "${newStatus}".`, 'success');
+            showToast(`Acuerdo ${agr.code || ''} actualizado a "${newStatus}".`, 'success');
         }
 
         /**
          * ============================================================================
-         * MODAL DE REGISTRO / EDICIÓN Y CARGA MÚLTIPLE DE ARCHIVOS (PDF Y OTROS)
+         * MODAL DE REGISTRO / EDICIÓN Y CARGA MÚLTIPLE DE ARCHIVOS (PDF Y ANEXOS)
          * ============================================================================
          */
         function openSessionModal(sessionId = null) {
@@ -1336,10 +1608,10 @@
             if (sessionId) {
                 const session = sessions.find(s => s.id === sessionId);
                 if (!session) return;
-                title.textContent = `Editar Sesión ${session.folio}`;
+                title.textContent = `Editar Expediente ${session.folio}`;
                 document.getElementById('edit-session-id').value = session.id;
                 document.getElementById('form-folio').value = session.folio;
-                document.getElementById('form-municipality').value = session.municipality;
+                document.getElementById('form-session-number').value = session.sessionNumber || '';
                 document.getElementById('form-type').value = session.type;
                 document.getElementById('form-date').value = session.date;
                 document.getElementById('form-time').value = session.time;
@@ -1351,10 +1623,12 @@
                 stagedFiles = JSON.parse(JSON.stringify(session.files));
                 session.agreements.forEach(a => addAgreementRow(a));
             } else {
-                title.textContent = 'Registrar Nueva Sesión del Consejo Municipal';
+                title.textContent = 'Registrar Nueva Sesión del Consejo Municipal de Tonatico';
                 document.getElementById('edit-session-id').value = '';
                 const nextNum = String(sessions.length + 1).padStart(3, '0');
-                document.getElementById('form-folio').value = `CMPC-2026-${nextNum}`;
+                document.getElementById('form-folio').value = `CMPC-GIRyBT/CONSEJO/2026/${nextNum}`;
+                document.getElementById('form-session-number').value = `Sesión Ordinaria No. ${sessions.length + 1}`;
+                document.getElementById('form-location').value = 'Salón de Cabildos, Palacio Municipal de Tonatico';
                 document.getElementById('form-date').value = new Date().toISOString().split('T')[0];
                 addAgreementRow();
             }
@@ -1389,7 +1663,7 @@
         function handleFileSelect(e, category) {
             if (e.target.files && e.target.files.length > 0) {
                 processUploadedFiles(e.target.files, category);
-                e.target.value = ''; // reset input so same file can be re-selected if needed
+                e.target.value = '';
             }
         }
 
@@ -1405,11 +1679,10 @@
             Array.from(fileList).forEach(file => {
                 const ext = file.name.split('.').pop().toLowerCase();
                 if (category === 'acta' && ext !== 'pdf') {
-                    showToast('El Acta Oficial debe estar en formato PDF.', 'error');
+                    showToast('El Acta Oficial debe cargarse en formato PDF.', 'error');
                     return;
                 }
 
-                // Si se sube una nueva Acta PDF, reemplazamos la anterior categoría 'acta' o la marcamos como principal
                 if (category === 'acta') {
                     stagedFiles = stagedFiles.filter(f => f.category !== 'acta');
                 }
@@ -1417,7 +1690,6 @@
                 const fileId = 'file-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7);
                 const blobUrl = URL.createObjectURL(file);
 
-                // Registrar Blob real en memoria para vista previa y descarga real
                 runtimeBlobRegistry.set(fileId, {
                     blobUrl,
                     mimeType: file.type,
@@ -1432,13 +1704,13 @@
                     size: formatBytes(file.size),
                     simulatedPages: Math.max(1, Math.ceil(file.size / 150000)),
                     summary: category === 'acta'
-                        ? 'Acta oficial de sesión cargada por el usuario.'
-                        : 'Documento adjunto complementario del expediente de sesión.'
+                        ? 'Acta oficial suscrita en sesión del Consejo Municipal de Protección Civil de Tonatico.'
+                        : 'Documento anexo integrado al expediente digital de la CMPC-GIRyB Tonatico.'
                 });
             });
 
             renderStagedFiles();
-            showToast('Archivo(s) agregado(s) al expediente.', 'success');
+            showToast('Archivo(s) integrado(s) al expediente.', 'success');
         }
 
         function removeStagedFile(fileId) {
@@ -1450,7 +1722,7 @@
             const container = document.getElementById('modal-files-list');
             if (stagedFiles.length === 0) {
                 container.innerHTML = `
-                    <p class="text-xs text-slate-400 text-center py-2">Aún no se han adjuntado archivos en esta sesión.</p>
+                    <p class="text-xs text-slate-400 text-center py-2">Aún no se han adjuntado archivos en este expediente.</p>
                 `;
                 return;
             }
@@ -1466,7 +1738,7 @@
                                 <div class="flex items-center gap-2">
                                     <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(f.name)}</span>
                                     ${f.category === 'acta' ? '<span class="px-1.5 py-0.5 text-[10px] font-bold bg-rose-600 text-white rounded">ACTA PDF</span>' : ''}
-                                    ${isReal ? '<span class="px-1.5 py-0.5 text-[10px] font-semibold bg-emerald-600 text-white rounded">Archivo Local Listo</span>' : ''}
+                                    ${isReal ? '<span class="px-1.5 py-0.5 text-[10px] font-semibold bg-emerald-600 text-white rounded">Listo para Visor / Drive</span>' : ''}
                                 </div>
                                 <span class="text-[11px] text-slate-500">${f.size} • Formato .${f.ext.toUpperCase()}</span>
                             </div>
@@ -1483,30 +1755,37 @@
         function addAgreementRow(existing = null) {
             const container = document.getElementById('modal-agreements-container');
             const rowId = existing ? existing.id : 'agr-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
-            const defaultDue = new Date(Date.now() + 15 * 86400000).toISOString().split('T')[0];
+            const defaultDue = new Date(Date.now() + 20 * 86400000).toISOString().split('T')[0];
+            const totalExistingAgreements = sessions.reduce((acc, s) => acc + s.agreements.length, 0) + container.children.length + 1;
+            const defaultCode = `ACU-CMPC-${String(totalExistingAgreements).padStart(2, '0')}/2026`;
 
             const div = document.createElement('div');
             div.className = 'agreement-row p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start';
             div.dataset.id = rowId;
 
             div.innerHTML = `
-                <div class="sm:col-span-5">
+                <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Folio Acuerdo *</label>
+                    <input type="text" class="agr-code w-full px-2.5 py-1.5 text-xs font-mono font-bold border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white"
+                        required value="${existing ? escapeHtml(existing.code || defaultCode) : defaultCode}">
+                </div>
+                <div class="sm:col-span-4">
                     <label class="block text-[11px] font-semibold text-slate-600 mb-1">Descripción del Acuerdo *</label>
                     <input type="text" class="agr-desc w-full px-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white"
-                        required placeholder="Ej. Realizar inspección en mercados públicos..." value="${existing ? escapeHtml(existing.description) : ''}">
+                        required placeholder="Ej. Realizar dictamen estructural en..." value="${existing ? escapeHtml(existing.description) : ''}">
                 </div>
                 <div class="sm:col-span-3">
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Área Responsable *</label>
-                    <input type="text" class="agr-resp w-full px-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white"
-                        required placeholder="Ej. Bomberos / Obras Públicas" value="${existing ? escapeHtml(existing.responsible) : ''}">
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Dependencia Tonatico *</label>
+                    <input type="text" list="tonatico-departments-list" class="agr-resp w-full px-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white"
+                        required placeholder="Seleccionar área..." value="${existing ? escapeHtml(existing.responsible) : ''}">
                 </div>
-                <div class="sm:col-span-2">
-                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha Límite *</label>
-                    <input type="date" class="agr-due w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white"
-                        required value="${existing ? existing.dueDate : defaultDue}">
-                </div>
-                <div class="sm:col-span-2 flex items-end gap-1.5">
-                    <div class="flex-1">
+                <div class="sm:col-span-3 flex items-end gap-1.5">
+                    <div class="w-1/2">
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Límite *</label>
+                        <input type="date" class="agr-due w-full px-2 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white"
+                            required value="${existing ? existing.dueDate : defaultDue}">
+                    </div>
+                    <div class="w-1/2">
                         <label class="block text-[11px] font-semibold text-slate-600 mb-1">Estatus</label>
                         <select class="agr-status w-full px-2 py-1.5 text-xs font-semibold border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white">
                             <option value="Pendiente" ${!existing || existing.status === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
@@ -1515,7 +1794,7 @@
                         </select>
                     </div>
                     <button type="button" onclick="this.closest('.agreement-row').remove()"
-                        class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Eliminar acuerdo">
+                        class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="Quitar acuerdo">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -1523,13 +1802,14 @@
             container.appendChild(div);
         }
 
-        function saveSession(e) {
+        async function saveSession(e) {
             e.preventDefault();
             const editId = document.getElementById('edit-session-id').value;
             const agreementRows = document.querySelectorAll('#modal-agreements-container .agreement-row');
 
             const agreements = Array.from(agreementRows).map(row => ({
                 id: row.dataset.id,
+                code: row.querySelector('.agr-code').value.trim(),
                 description: row.querySelector('.agr-desc').value.trim(),
                 responsible: row.querySelector('.agr-resp').value.trim(),
                 dueDate: row.querySelector('.agr-due').value,
@@ -1537,9 +1817,9 @@
             }));
 
             const sessionObj = {
-                id: editId || 'ses-' + Date.now(),
+                id: editId || 'ses-ton-' + Date.now(),
                 folio: document.getElementById('form-folio').value.trim(),
-                municipality: document.getElementById('form-municipality').value.trim(),
+                sessionNumber: document.getElementById('form-session-number').value.trim(),
                 type: document.getElementById('form-type').value,
                 date: document.getElementById('form-date').value,
                 time: document.getElementById('form-time').value,
@@ -1554,28 +1834,31 @@
             if (editId) {
                 const idx = sessions.findIndex(s => s.id === editId);
                 if (idx !== -1) sessions[idx] = sessionObj;
-                showToast(`Sesión ${sessionObj.folio} actualizada correctamente.`, 'success');
+                showToast(`Expediente ${sessionObj.folio} actualizado correctamente.`, 'success');
             } else {
                 sessions.unshift(sessionObj);
-                showToast(`Sesión ${sessionObj.folio} registrada con ${sessionObj.files.length} documento(s).`, 'success');
+                showToast(`Sesión ${sessionObj.folio} registrada con ${sessionObj.files.length} archivo(s).`, 'success');
             }
 
             saveSessionsToStorage();
-            populateMunicipalityFilter();
+            populateDepartmentFilter();
             renderAll();
             closeSessionModal();
+
+            // Sincronización opcional con Google Drive si el usuario configuró Apps Script
+            await syncSessionToGoogleDrive(sessionObj);
         }
 
         function confirmDeleteSession(sessionId) {
             const s = sessions.find(item => item.id === sessionId);
             if (!s) return;
             openConfirmModal(
-                'Eliminar Sesión del Consejo',
-                `¿Estás seguro de eliminar la sesión "${s.folio} — ${s.topic}" y sus ${s.agreements.length} acuerdos? Esta acción no se puede deshacer.`,
+                'Eliminar Expediente del Consejo de Tonatico',
+                `¿Estás seguro de eliminar la sesión "${s.folio}" y sus ${s.agreements.length} acuerdos? Esta acción no se puede deshacer.`,
                 () => {
                     sessions = sessions.filter(item => item.id !== sessionId);
                     saveSessionsToStorage();
-                    populateMunicipalityFilter();
+                    populateDepartmentFilter();
                     renderAll();
                     showToast(`Sesión ${s.folio} eliminada.`, 'info');
                 }
@@ -1584,7 +1867,7 @@
 
         /**
          * ============================================================================
-         * VISOR INTEGRADO DE PDF Y DOCUMENTOS ADJUNTOS
+         * VISOR INTEGRADO DE PDF Y DOCUMENTOS ADJUNTOS (CON MEMBRETE TONATICO)
          * ============================================================================
          */
         function openViewerModal(sessionId, fileId) {
@@ -1616,7 +1899,7 @@
                         <i class="fa-solid ${cfg.icon} ${isSelected ? 'text-amber-300' : cfg.color} text-base mt-0.5 shrink-0"></i>
                         <div class="min-w-0 flex-1">
                             <p class="text-xs font-bold truncate">${escapeHtml(f.name)}</p>
-                            <p class="text-[10px] ${isSelected ? 'text-blue-200' : 'text-slate-500'}">${f.size} • ${f.category === 'acta' ? 'Acta Principal' : 'Adjunto'}</p>
+                            <p class="text-[10px] ${isSelected ? 'text-blue-200' : 'text-slate-500'}">${f.size} • ${f.category === 'acta' ? 'Acta Principal PDF' : 'Anexo'}</p>
                         </div>
                     </button>
                 `;
@@ -1636,7 +1919,7 @@
             const iconBox = document.getElementById('viewer-file-icon');
             iconBox.innerHTML = `<i class="fa-solid ${cfg.icon} text-lg"></i>`;
             document.getElementById('viewer-file-name').textContent = file.name;
-            document.getElementById('viewer-session-meta').textContent = `${currentViewerSession.folio} • ${currentViewerSession.municipality} • ${formatDateEs(currentViewerSession.date)}`;
+            document.getElementById('viewer-session-meta').textContent = `${currentViewerSession.folio} • Tonatico, Edo. Méx. • ${formatDateEs(currentViewerSession.date)}`;
 
             const area = document.getElementById('viewer-content-area');
             const runtimeEntry = runtimeBlobRegistry.get(file.id);
@@ -1645,7 +1928,7 @@
             if (runtimeEntry) {
                 if (file.ext === 'pdf') {
                     area.innerHTML = `
-                        <iframe src="${runtimeEntry.blobUrl}" class="w-full h-full rounded-xl border border-slate-300 bg-white shadow-inner" title="Visor PDF"></iframe>
+                        <iframe src="${runtimeEntry.blobUrl}" class="w-full h-full rounded-xl border border-slate-300 bg-white shadow-inner" title="Visor PDF CMPC Tonatico"></iframe>
                     `;
                     return;
                 }
@@ -1659,10 +1942,10 @@
                 }
             }
 
-            // Caso 2: Vista previa institucional enriquecida (para documentos precargados o archivos Office/ZIP)
+            // Caso 2: Vista previa institucional con membrete oficial de Tonatico 2025-2027
             const agreementsHtml = currentViewerSession.agreements.map((a, idx) => `
                 <li class="text-xs text-slate-700 leading-relaxed">
-                    <strong>ACUERDO ${idx + 1}:</strong> ${escapeHtml(a.description)}
+                    <strong>${escapeHtml(a.code || ('ACUERDO ' + (idx + 1)))}:</strong> ${escapeHtml(a.description)}
                     <span class="text-slate-500">(Responsable: ${escapeHtml(a.responsible)} — Estatus: ${a.status})</span>
                 </li>
             `).join('');
@@ -1671,12 +1954,12 @@
                 <div class="bg-white rounded-xl shadow-lg border border-slate-200 max-w-2xl w-full p-6 sm:p-8 space-y-5 my-auto">
                     <div class="flex items-center justify-between border-b-2 border-navy-900 pb-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center">
-                                <i class="fa-solid fa-shield-halved text-amber-300 text-xl"></i>
+                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-shield-halved text-pcOrange-500 text-xl"></i>
                             </div>
                             <div>
-                                <p class="text-[11px] font-bold uppercase tracking-widest text-navy-900">Consejo Municipal de Protección Civil</p>
-                                <p class="text-xs text-slate-500">${escapeHtml(currentViewerSession.municipality)} • Gestión Integral del Riesgo y Bomberos</p>
+                                <p class="text-[10px] font-extrabold uppercase tracking-widest text-pcOrange-600">H. Ayuntamiento Constitucional de Tonatico • 2025–2027</p>
+                                <p class="text-xs font-bold text-navy-900">Consejo Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos</p>
                             </div>
                         </div>
                         <span class="px-2.5 py-1 rounded-md text-xs font-bold uppercase ${cfg.bg} ${cfg.color} border ${cfg.border}">
@@ -1684,29 +1967,32 @@
                         </span>
                     </div>
 
-                    <div class="space-y-2">
+                    <div class="space-y-1.5">
                         <h4 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(file.name)}</h4>
                         <p class="text-xs text-slate-500">
-                            <strong>Folio de Sesión:</strong> ${escapeHtml(currentViewerSession.folio)} |
+                            <strong>Oficio / Folio:</strong> <span class="font-mono text-navy-900">${escapeHtml(currentViewerSession.folio)}</span> |
                             <strong>Fecha:</strong> ${formatDateEs(currentViewerSession.date)} (${currentViewerSession.time} hrs) |
                             <strong>Quórum:</strong> ${currentViewerSession.quorumPresent}/${currentViewerSession.quorumTotal}
+                        </p>
+                        <p class="text-xs text-slate-500">
+                            <strong>Sede:</strong> ${escapeHtml(currentViewerSession.location)}
                         </p>
                     </div>
 
                     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                        <p class="text-xs font-bold uppercase tracking-wider text-navy-900">Extracto / Contenido del Documento</p>
-                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(file.summary || 'Documento oficial integrado al expediente de sesión del Consejo Municipal.')}</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-navy-900">Extracto del Documento Oficial</p>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(file.summary || 'Documento oficial integrado al expediente de sesión del Consejo Municipal de Tonatico.')}</p>
                     </div>
 
                     <div class="space-y-2">
-                        <p class="text-xs font-bold uppercase tracking-wider text-navy-900">Acuerdos Asentados en el Expediente</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-navy-900">Acuerdos Asentados en el Acta</p>
                         <ul class="list-disc pl-5 space-y-1.5">
                             ${agreementsHtml}
                         </ul>
                     </div>
 
                     <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
-                        <span>Sello Digital Institucional • Validado por Secretaría Técnica</span>
+                        <span>CMPC-GIRyB Tonatico, Estado de México • "Tonatico, Gobierno en Movimiento"</span>
                         <span>Tamaño: ${file.size}</span>
                     </div>
                 </div>
@@ -1728,30 +2014,29 @@
                 return;
             }
 
-            // Generar un archivo resumen descargable para documentos de ejemplo precargados
             const content = [
+                'H. AYUNTAMIENTO CONSTITUCIONAL DE TONATICO, ESTADO DE MÉXICO (2025-2027)',
                 'CONSEJO MUNICIPAL DE PROTECCIÓN CIVIL, GESTIÓN INTEGRAL DEL RIESGO Y BOMBEROS',
                 '============================================================================',
                 `Archivo: ${currentViewerFile.name}`,
-                `Folio Sesión: ${currentViewerSession.folio}`,
-                `Municipio: ${currentViewerSession.municipality}`,
-                `Tipo: ${currentViewerSession.type}`,
+                `Folio Oficial: ${currentViewerSession.folio}`,
+                `Denominación: ${currentViewerSession.sessionNumber || currentViewerSession.type}`,
                 `Fecha y Hora: ${currentViewerSession.date} ${currentViewerSession.time} hrs`,
-                `Sede: ${currentViewerSession.location}`,
-                `Tema: ${currentViewerSession.topic}`,
+                `Recinto Sede: ${currentViewerSession.location}`,
+                `Tema Central: ${currentViewerSession.topic}`,
                 '',
-                'RESUMEN DEL DOCUMENTO:',
+                'EXTRACTO DEL DOCUMENTO:',
                 currentViewerFile.summary || '',
                 '',
-                'ACUERDOS DE LA SESIÓN:',
-                ...currentViewerSession.agreements.map((a, i) => `${i + 1}. [${a.status}] ${a.description} (Resp: ${a.responsible} | Límite: ${a.dueDate})`)
+                'ACUERDOS DEL CONSEJO MUNICIPAL DE TONATICO:',
+                ...currentViewerSession.agreements.map((a, i) => `${i + 1}. [${a.code || 'ACU'}] [${a.status}] ${a.description} (Resp: ${a.responsible} | Límite: ${a.dueDate})`)
             ].join('\n');
 
             const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = currentViewerFile.name.replace(/\.[^/.]+$/, '') + '_Ficha_Oficial.txt';
+            a.download = currentViewerFile.name.replace(/\.[^/.]+$/, '') + '_Ficha_Oficial_Tonatico.txt';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -1767,22 +2052,24 @@
         function exportToCSV() {
             const filtered = getFilteredSessions();
             if (filtered.length === 0) {
-                showToast('No hay datos para exportar con los filtros actuales.', 'error');
+                showToast('No hay registros para exportar con los filtros actuales.', 'error');
                 return;
             }
 
             const headers = [
-                'Folio_Sesion',
                 'Municipio',
-                'Tipo_Sesion',
+                'Folio_Oficial_Sesion',
+                'Denominacion',
+                'Caracter',
                 'Fecha',
                 'Hora',
-                'Sede',
+                'Recinto_Sede',
                 'Quorum',
-                'Tema_Sesion',
-                'Documentos_Adjuntos',
-                'Acuerdo',
-                'Area_Responsable',
+                'Tema_Central',
+                'Documentos_Expediente',
+                'Folio_Acuerdo',
+                'Descripcion_Acuerdo',
+                'Dependencia_Responsable',
                 'Fecha_Limite',
                 'Estatus_Acuerdo'
             ];
@@ -1793,8 +2080,9 @@
                 const docsList = s.files.map(f => f.name).join(' | ');
                 if (s.agreements.length === 0) {
                     rows.push([
+                        csvCell('Tonatico, Estado de México'),
                         csvCell(s.folio),
-                        csvCell(s.municipality),
+                        csvCell(s.sessionNumber || ''),
                         csvCell(s.type),
                         csvCell(s.date),
                         csvCell(s.time),
@@ -1802,7 +2090,8 @@
                         csvCell(`${s.quorumPresent}/${s.quorumTotal}`),
                         csvCell(s.topic),
                         csvCell(docsList),
-                        csvCell('Sin acuerdos'),
+                        csvCell('-'),
+                        csvCell('Sin acuerdos registrados'),
                         csvCell('-'),
                         csvCell('-'),
                         csvCell('-')
@@ -1810,8 +2099,9 @@
                 } else {
                     s.agreements.forEach(a => {
                         rows.push([
+                            csvCell('Tonatico, Estado de México'),
                             csvCell(s.folio),
-                            csvCell(s.municipality),
+                            csvCell(s.sessionNumber || ''),
                             csvCell(s.type),
                             csvCell(s.date),
                             csvCell(s.time),
@@ -1819,6 +2109,7 @@
                             csvCell(`${s.quorumPresent}/${s.quorumTotal}`),
                             csvCell(s.topic),
                             csvCell(docsList),
+                            csvCell(a.code || ''),
                             csvCell(a.description),
                             csvCell(a.responsible),
                             csvCell(a.dueDate),
@@ -1833,13 +2124,13 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = `Control_Consejos_Municipales_PC_${new Date().toISOString().split('T')[0]}.csv`;
+            link.download = `Consejo_Municipal_PC_Tonatico_${new Date().toISOString().split('T')[0]}.csv`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
 
-            showToast('Reporte CSV exportado correctamente.', 'success');
+            showToast('Reporte CSV de Tonatico exportado correctamente.', 'success');
         }
 
         function csvCell(val) {
