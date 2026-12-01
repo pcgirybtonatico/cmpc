@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Consejos Municipales de Protección Civil | Gestión de Sesiones y Acuerdos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Institutional & File Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#08173d',
+                            900: '#0f296b', // Institucional principal (tarjeta de referencia)
+                            800: '#16388c',
+                            700: '#1e48ad',
+                            100: '#e8eefc',
+                            50: '#f4f7fe',
+                        },
+                        amberInst: {
+                            600: '#92400e',
+                            500: '#b45309',
+                            100: '#fef3c7', // Fondo etiqueta "EN OBRA" / Acento dorado suave
+                            50: '#fffbeb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f3f5f9;
+            color: #1e293b;
+        }
+        /* Custom scrollbar for smooth institutional UI */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .card-left-accent {
+            border-left: 5px solid #0f296b;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Top Institutional Bar -->
+    <header class="bg-navy-900 text-white shadow-md sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <!-- Institutional Shield Icon -->
+                    <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+                        <i class="fa-solid fa-shield-halved text-amber-300 text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-wider uppercase bg-white/15 text-white border border-white/20">
+                                CONSEJO MUNICIPAL
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-amberInst-100 text-amberInst-600">
+                                <i class="fa-solid fa-circle-check mr-1 text-[10px]"></i>Módulo Activo 2026
+                            </span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-bold leading-tight tracking-tight text-white">
+                            Control Consejos Municipales de Protección Civil, Gestión Integral del Riesgo y Bomberos
+                        </h1>
+                        <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">
+                            Gestión de sesiones, actas en PDF, documentación adjunta y seguimiento de acuerdos del Consejo Municipal
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Header Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium border border-white/20 transition flex items-center gap-2">
+                        <i class="fa-solid fa-file-csv text-emerald-300"></i>
+                        <span>Exportar CSV</span>
+                    </button>
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium border border-white/20 transition flex items-center gap-2">
+                        <i class="fa-solid fa-print text-amber-300"></i>
+                        <span class="hidden sm:inline">Imprimir Reporte</span>
+                    </button>
+                    <button onclick="openSessionModal()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Nueva Sesión</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- KPI Dashboard Cards -->
+        <section aria-label="Indicadores Clave" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- KPI 1: Total Sesiones -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 card-left-accent flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Sesiones</span>
+                    <div class="w-9 h-9 rounded-xl bg-navy-50 text-navy-900 flex items-center justify-center">
+                        <i class="fa-solid fa-landmark"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-baseline justify-between">
+                    <p id="kpi-sessions" class="text-2xl font-extrabold text-navy-900">0</p>
+                    <span id="kpi-municipalities" class="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-lg">0 municipios</span>
+                </div>
+            </div>
+
+            <!-- KPI 2: Actas PDF Cargadas -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-rose-600 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Actas PDF Cargadas</span>
+                    <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-baseline justify-between">
+                    <p id="kpi-pdfs" class="text-2xl font-extrabold text-slate-800">0</p>
+                    <span id="kpi-total-files" class="text-xs font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded-lg">0 adjuntos</span>
+                </div>
+            </div>
+
+            <!-- KPI 3: Acuerdos Totales -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-blue-600 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Acuerdos Totales</span>
+                    <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-baseline justify-between">
+                    <p id="kpi-agreements" class="text-2xl font-extrabold text-slate-800">0</p>
+                    <span class="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg">Registrados</span>
+                </div>
+            </div>
+
+            <!-- KPI 4: Cumplidos vs Pendientes -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-amber-500 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cumplidos / Pend.</span>
+                    <div class="w-9 h-9 rounded-xl bg-amberInst-100 text-amberInst-600 flex items-center justify-center">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                </div>
+                <div class="mt-3 flex items-baseline justify-between">
+                    <div class="flex items-baseline gap-1.5">
+                        <span id="kpi-completed" class="text-2xl font-extrabold text-emerald-700">0</span>
+                        <span class="text-slate-400 font-bold">/</span>
+                        <span id="kpi-pending" class="text-lg font-bold text-amber-600">0</span>
+                    </div>
+                    <span id="kpi-inprogress" class="text-xs font-medium text-amber-800 bg-amber-100 px-2 py-0.5 rounded-lg">0 en proceso</span>
+                </div>
+            </div>
+
+            <!-- KPI 5: Porcentaje de Avance -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 border-l-4 border-l-emerald-600 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Avance Global</span>
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <div class="flex items-baseline justify-between mb-1.5">
+                        <p id="kpi-progress-text" class="text-2xl font-extrabold text-emerald-700">0%</p>
+                        <span class="text-[11px] font-medium text-slate-500">Meta 100%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div id="kpi-progress-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Advanced Filters Panel -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 no-print">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-filter text-navy-900"></i>
+                    <h2 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Búsqueda y Filtros Avanzados</h2>
+                </div>
+                <div class="flex items-center gap-3 text-xs">
+                    <button onclick="resetFilters()" class="text-slate-500 hover:text-navy-900 font-medium flex items-center gap-1 transition">
+                        <i class="fa-solid fa-rotate-left"></i> Limpiar filtros
+                    </button>
+                    <span class="text-slate-300">|</span>
+                    <button onclick="restoreDemoData()" class="text-navy-800 hover:underline font-medium flex items-center gap-1">
+                        <i class="fa-solid fa-database"></i> Restaurar datos de ejemplo
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                <!-- Quick Search -->
+                <div class="lg:col-span-2 relative">
+                    <label for="search-input" class="block text-xs font-semibold text-slate-600 mb-1">Buscar por folio, tema, sede o acuerdo</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="search-input" oninput="applyFilters()" placeholder="Ej. CMPC-001, Lluvias, Atlas de Riesgos..."
+                            class="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
+                    </div>
+                </div>
+
+                <!-- Filter Municipality / Region -->
+                <div>
+                    <label for="filter-municipality" class="block text-xs font-semibold text-slate-600 mb-1">Municipio / Región</label>
+                    <select id="filter-municipality" onchange="applyFilters()"
+                        class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
+                        <option value="">Todos los municipios</option>
+                    </select>
+                </div>
+
+                <!-- Filter Session Type -->
+                <div>
+                    <label for="filter-type" class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Sesión</label>
+                    <select id="filter-type" onchange="applyFilters()"
+                        class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
+                        <option value="">Todos los tipos</option>
+                        <option value="Instalación">Instalación</option>
+                        <option value="Ordinaria">Ordinaria</option>
+                        <option value="Extraordinaria">Extraordinaria</option>
+                        <option value="Permanente">Permanente</option>
+                    </select>
+                </div>
+
+                <!-- Filter Quarter / Agreement Status -->
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label for="filter-quarter" class="block text-xs font-semibold text-slate-600 mb-1">Periodo</label>
+                        <select id="filter-quarter" onchange="applyFilters()"
+                            class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
+                            <option value="">Todo 2026</option>
+                            <option value="T1">T1 (Ene-Mar)</option>
+                            <option value="T2">T2 (Abr-Jun)</option>
+                            <option value="T3">T3 (Jul-Sep)</option>
+                            <option value="T4">T4 (Oct-Dic)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filter-status" class="block text-xs font-semibold text-slate-600 mb-1">Acuerdos</label>
+                        <select id="filter-status" onchange="applyFilters()"
+                            class="w-full px-2.5 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy-900 focus:bg-white transition">
+                            <option value="">Todos</option>
+                            <option value="Cumplido">Cumplido</option>
+                            <option value="En Proceso">En Proceso</option>
+                            <option value="Pendiente">Pendiente</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View Switcher Tabs -->
+        <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3 no-print">
+                <div class="inline-flex p-1 bg-slate-200/70 rounded-xl self-start">
+                    <button id="tab-sessions-btn" onclick="switchTab('sessions')"
+                        class="px-4 py-2 rounded-lg text-sm font-bold transition flex items-center gap-2 bg-navy-900 text-white shadow-sm">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>Sesiones y Documentación</span>
+                        <span id="badge-sessions-count" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">0</span>
+                    </button>
+                    <button id="tab-agreements-btn" onclick="switchTab('agreements')"
+                        class="px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-700 hover:text-navy-900">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <span>Seguimiento de Acuerdos</span>
+                        <span id="badge-agreements-count" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-300 text-slate-800">0</span>
+                    </button>
+                </div>
+
+                <div class="text-xs text-slate-500 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-navy-800"></i>
+                    <span>Haz clic en cualquier archivo PDF o adjunto para previsualizarlo o descargarlo.</span>
+                </div>
+            </div>
+
+            <!-- TAB 1: Sesiones y Documentación -->
+            <div id="view-sessions" class="space-y-4">
+                <!-- Dynamically rendered session cards/rows -->
+            </div>
+
+            <!-- TAB 2: Seguimiento Global de Acuerdos -->
+            <div id="view-agreements" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                                <th class="py-3.5 px-4 font-semibold">Folio / Sesión</th>
+                                <th class="py-3.5 px-4 font-semibold">Municipio</th>
+                                <th class="py-3.5 px-4 font-semibold">Descripción del Acuerdo</th>
+                                <th class="py-3.5 px-4 font-semibold">Área Responsable</th>
+                                <th class="py-3.5 px-4 font-semibold">Fecha Límite</th>
+                                <th class="py-3.5 px-4 font-semibold">Estatus (Interactivo)</th>
+                                <th class="py-3.5 px-4 font-semibold text-right no-print">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="agreements-table-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Dynamically rendered rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-10 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p class="font-medium text-navy-900">Sistema Estatal / Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos</p>
+            <p>Almacenamiento local seguro en navegador • Soporte multipropósito PDF, XLSX, DOCX, PPTX e Imágenes</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: REGISTRO / EDICIÓN DE SESIÓN Y CARGA DE PDF / DOCUMENTOS     -->
+    <!-- ===================================================================== -->
+    <div id="session-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden my-auto">
+            <!-- Modal Header -->
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+                        <i class="fa-solid fa-file-signature text-amber-300 text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 id="modal-form-title" class="text-base sm:text-lg font-bold">Registrar Nueva Sesión del Consejo Municipal</h3>
+                        <p class="text-xs text-blue-200">Complete los datos de la sesión, adjunte el Acta en PDF y registre los acuerdos</p>
+                    </div>
+                </div>
+                <button onclick="closeSessionModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable Form) -->
+            <form id="session-form" onsubmit="saveSession(event)" class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1">
+                <input type="hidden" id="edit-session-id">
+
+                <!-- Section A: Datos Generales -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+                        <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">1</span>
+                        <h4 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Datos Generales de la Sesión</h4>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Folio / Número de Sesión *</label>
+                            <input type="text" id="form-folio" required placeholder="Ej. CMPC-2026-005"
+                                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Municipio / Región *</label>
+                            <input type="text" id="form-municipality" required list="municipalities-list" placeholder="Ej. Guadalajara / Región Centro"
+                                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none">
+                            <datalist id="municipalities-list">
+                                <option value="Centro / Capital">
+                                <option value="Norte / Sierra">
+                                <option value="Costa / Puerto">
+                                <option value="Sur / Valle">
+                                <option value="Altos / Región Oriente">
+                            </datalist>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de Sesión *</label>
+                            <select id="form-type" required
+                                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none bg-white">
+                                <option value="Ordinaria">Sesión Ordinaria</option>
+                                <option value="Extraordinaria">Sesión Extraordinaria</option>
+                                <option value="Instalación">Sesión de Instalación</option>
+                                <option value="Permanente">Sesión Permanente (Emergencia)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha de Sesión *</label>
+                            <input type="date" id="form-date" required
+                                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Hora de Inicio *</label>
+                            <input type="time" id="form-time" required value="10:00"
+                                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Quórum (Asistentes / Total) *</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="form-quorum-present" required min="1" value="18" placeholder="Asist."
+                                    class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 outline-none">
+                                <span class="text-slate-400 font-bold">/</span>
+                                <input type="number" id="form-quorum-total" required min="1" value="20" placeholder="Total"
+                                    class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Tema Principal / Orden del Día *</label>
+                            <input type="text" id="form-topic" required placeholder="Ej. Plan Operativo de Prevención de Incendios Forestales y Temporada de Estiaje"
+                                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Lugar / Sede *</label>
+                            <input type="text" id="form-location" required placeholder="Ej. Sala de Cabildo / Base Central Bomberos"
+                                class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section B: Carga de Acta en PDF y Otros Documentos -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <h4 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Carga de Acta en PDF y Documentación Adjunta</h4>
+                        </div>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amberInst-100 text-amberInst-600">
+                            Soporta PDF, Excel, Word, PowerPoint e Imágenes
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Dropzone 1: Acta Oficial en PDF -->
+                        <div id="pdf-dropzone"
+                            class="border-2 border-dashed border-rose-300 bg-rose-50/40 hover:bg-rose-50 rounded-2xl p-4 text-center transition cursor-pointer relative"
+                            onclick="document.getElementById('input-acta-pdf').click()"
+                            ondragover="handleDragOver(event, this)" ondragleave="handleDragLeave(event, this)" ondrop="handleDrop(event, 'acta')">
+                            <input type="file" id="input-acta-pdf" accept=".pdf,application/pdf" class="hidden" onchange="handleFileSelect(event, 'acta')">
+                            <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-2">
+                                <i class="fa-solid fa-file-pdf text-xl"></i>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">Subir Acta de Sesión (PDF)</p>
+                            <p class="text-xs text-slate-500 mt-1">Arrastra el archivo PDF firmado aquí o <span class="text-rose-600 font-semibold underline">selecciona archivo</span></p>
+                            <span class="inline-block mt-2 text-[11px] font-medium text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-md">Documento Principal</span>
+                        </div>
+
+                        <!-- Dropzone 2: Otros Documentos Adjuntos -->
+                        <div id="others-dropzone"
+                            class="border-2 border-dashed border-navy-700/30 bg-navy-50/50 hover:bg-navy-50 rounded-2xl p-4 text-center transition cursor-pointer relative"
+                            onclick="document.getElementById('input-other-files').click()"
+                            ondragover="handleDragOver(event, this)" ondragleave="handleDragLeave(event, this)" ondrop="handleDrop(event, 'other')">
+                            <input type="file" id="input-other-files" multiple accept=".pdf,.xlsx,.xls,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.zip" class="hidden" onchange="handleFileSelect(event, 'other')">
+                            <div class="w-11 h-11 rounded-xl bg-navy-100 text-navy-900 flex items-center justify-center mx-auto mb-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
+                            </div>
+                            <p class="text-sm font-bold text-slate-800">Subir Otros Documentos Adjuntos</p>
+                            <p class="text-xs text-slate-500 mt-1">Lista de asistencia (.xlsx), Orden del día (.docx), Presentación (.pptx), Fotos (.jpg/.png)</p>
+                            <span class="inline-block mt-2 text-[11px] font-medium text-navy-900 bg-navy-100 px-2.5 py-0.5 rounded-md">Selección Múltiple</span>
+                        </div>
+                    </div>
+
+                    <!-- Uploaded Files List Preview inside Form -->
+                    <div id="modal-files-list" class="space-y-2">
+                        <!-- Dynamically rendered staged files -->
+                    </div>
+                </div>
+
+                <!-- Section C: Acuerdos de la Sesión -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center">3</span>
+                            <h4 class="text-sm font-bold text-navy-900 uppercase tracking-wide">Acuerdos Tomados en la Sesión</h4>
+                        </div>
+                        <button type="button" onclick="addAgreementRow()"
+                            class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-sm">
+                            <i class="fa-solid fa-plus"></i> Agregar Acuerdo
+                        </button>
+                    </div>
+
+                    <div id="modal-agreements-container" class="space-y-3">
+                        <!-- Dynamic agreement input rows -->
+                    </div>
+                </div>
+
+                <!-- Form Footer -->
+                <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-end gap-3">
+                    <button type="button" onclick="closeSessionModal()"
+                        class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold text-sm transition">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                        class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Guardar Sesión y Documentos</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: VISOR INTEGRADO DE PDF Y DOCUMENTOS ADJUNTOS                 -->
+    <!-- ===================================================================== -->
+    <div id="viewer-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden">
+            <!-- Viewer Header -->
+            <div class="bg-navy-950 text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="viewer-file-icon" class="w-9 h-9 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-file-pdf text-lg"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 id="viewer-file-name" class="text-sm sm:text-base font-bold truncate">Acta_Sesion.pdf</h3>
+                        <p id="viewer-session-meta" class="text-xs text-slate-300 truncate">Folio • Municipio • Fecha</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="viewer-download-btn" onclick="downloadCurrentViewedFile()"
+                        class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold text-xs flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Descargar</span>
+                    </button>
+                    <button onclick="closeViewerModal()"
+                        class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Viewer Layout: Sidebar of Session Attachments + Main Preview Canvas -->
+            <div class="flex-1 flex flex-col md:flex-row overflow-hidden bg-slate-100">
+                <!-- Left Sidebar: All attachments for this session -->
+                <aside class="w-full md:w-72 bg-white border-b md:border-b-0 md:border-r border-slate-200 p-4 overflow-y-auto shrink-0">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Expediente de la Sesión</p>
+                    <div id="viewer-attachments-sidebar" class="space-y-2">
+                        <!-- Dynamically rendered attachment buttons -->
+                    </div>
+                </aside>
+
+                <!-- Right Preview Area -->
+                <div id="viewer-content-area" class="flex-1 overflow-auto p-4 sm:p-6 flex items-center justify-center">
+                    <!-- Dynamic iframe (real PDF), image preview, or simulated institutional document preview -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION CONTAINER (NO ALERTS)                              -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Custom Confirmation Dialog Modal (Replaces window.confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center gap-3 text-rose-600">
+                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h3 id="confirm-title" class="text-base font-bold text-slate-900">Confirmar Acción</h3>
+            </div>
+            <p id="confirm-message" class="text-sm text-slate-600 leading-relaxed">¿Estás seguro de realizar esta acción?</p>
+            <div class="flex justify-end gap-2.5 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-semibold">
+                    Cancelar
+                </button>
+                <button id="confirm-accept-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm">
+                    Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * ESTADO Y DATOS INICIALES (PERSISTENCIA EN LOCALSTORAGE + BLOB URLS EN MEMORIA)
+         * ============================================================================
+         */
+        const STORAGE_KEY = 'cmpc_sesiones_acuerdos_v1';
+
+        // Mapa temporal en memoria para archivos reales subidos en la sesión actual del navegador
+        const runtimeBlobRegistry = new Map();
+
+        // Datos de ejemplo realistas precargados
+        const DEFAULT_SESSIONS = [
+            {
+                id: 'ses-101',
+                folio: 'CMPC-2026-001',
+                municipality: 'Centro / Capital',
+                type: 'Instalación',
+                date: '2026-01-15',
+                time: '10:00',
+                location: 'Salón de Cabildo, Palacio Municipal',
+                topic: 'Sesión Solemne de Instalación y Toma de Protesta del Consejo Municipal de Protección Civil 2026',
+                quorumPresent: 22,
+                quorumTotal: 22,
+                files: [
+                    {
+                        id: 'f-101-1',
+                        name: 'Acta_Instalacion_CMPC_2026.pdf',
+                        category: 'acta',
+                        ext: 'pdf',
+                        size: '2.4 MB',
+                        simulatedPages: 8,
+                        summary: 'Acta constitutiva firmada por el Presidente Municipal, Coordinación de Protección Civil, Comandancia de Bomberos y vocales.'
+                    },
+                    {
+                        id: 'f-101-2',
+                        name: 'Lista_Asistencia_Firmada.xlsx',
+                        category: 'other',
+                        ext: 'xlsx',
+                        size: '415 KB',
+                        summary: 'Registro nominal de los 22 integrantes titulares y suplentes del Consejo Municipal.'
+                    },
+                    {
+                        id: 'f-101-3',
+                        name: 'Evidencia_Fotografica_Instalacion.jpg',
+                        category: 'other',
+                        ext: 'jpg',
+                        size: '3.1 MB',
+                        summary: 'Memoria gráfica oficial de la toma de protesta del Consejo Municipal de Protección Civil y Bomberos.'
+                    }
+                ],
+                agreements: [
+                    {
+                        id: 'agr-101-1',
+                        description: 'Integrar las Comisiones Permanentes de Fenómenos Hidrometeorológicos, Incendios y Atención Prehospitalaria.',
+                        responsible: 'Secretaría Técnica / Coordinación PC',
+                        dueDate: '2026-02-05',
+                        status: 'Cumplido'
+                    },
+                    {
+                        id: 'agr-101-2',
+                        description: 'Actualizar el directorio de enlaces operativos de emergencias 24/7 entre Bomberos, Seguridad Pública y Salud.',
+                        responsible: 'Comandancia de Bomberos',
+                        dueDate: '2026-02-15',
+                        status: 'Cumplido'
+                    }
+                ]
+            },
+            {
+                id: 'ses-102',
+                folio: 'CMPC-2026-002',
+                municipality: 'Norte / Sierra',
+                type: 'Ordinaria',
+                date: '2026-03-10',
+                time: '11:30',
+                location: 'Base Regional de Bomberos y Protección Civil',
+                topic: 'Primera Sesión Ordinaria: Programa Especial de Prevención y Combate de Incendios Forestales (Temporada de Estiaje)',
+                quorumPresent: 19,
+                quorumTotal: 21,
+                files: [
+                    {
+                        id: 'f-102-1',
+                        name: 'Acta_1ra_Sesion_Ordinaria_Estiaje.pdf',
+                        category: 'acta',
+                        ext: 'pdf',
+                        size: '3.1 MB',
+                        simulatedPages: 12,
+                        summary: 'Acuerdos de apertura de brechas cortafuego, estado de fuerza de brigadas forestales y equipamiento de carros motobomba.'
+                    },
+                    {
+                        id: 'f-102-2',
+                        name: 'Mapa_Zonas_Criticas_Incendios.pdf',
+                        category: 'other',
+                        ext: 'pdf',
+                        size: '5.8 MB',
+                        simulatedPages: 4,
+                        summary: 'Cartografía municipal de polígonos de interfaz urbano-forestal prioritarios.'
+                    },
+                    {
+                        id: 'f-102-3',
+                        name: 'Presentacion_Estado_Fuerza_Bomberos.pptx',
+                        category: 'other',
+                        ext: 'pptx',
+                        size: '6.2 MB',
+                        summary: 'Inventario de unidades, equipo de protección personal (EPP) y radios de comunicación.'
+                    }
+                ],
+                agreements: [
+                    {
+                        id: 'agr-102-1',
+                        description: 'Ejecutar 18 km de brechas cortafuego y líneas negras en ejidos colindantes a la reserva forestal.',
+                        responsible: 'Brigada Forestal PC y Ecología',
+                        dueDate: '2026-04-15',
+                        status: 'Cumplido'
+                    },
+                    {
+                        id: 'agr-102-2',
+                        description: 'Realizar campaña de difusión sobre prohibición de quemas agrícolas sin aviso previo.',
+                        responsible: 'Comunicación Social y Desarrollo Rural',
+                        dueDate: '2026-04-30',
+                        status: 'Cumplido'
+                    },
+                    {
+                        id: 'agr-102-3',
+                        description: 'Adquisición de 15 equipos autónomos de respiración y herramientas forestales McLeod.',
+                        responsible: 'Tesorería Municipal / Oficialía Mayor',
+                        dueDate: '2026-05-20',
+                        status: 'En Proceso'
+                    }
+                ]
+            },
+            {
+                id: 'ses-103',
+                folio: 'CMPC-2026-003',
+                municipality: 'Costa / Puerto',
+                type: 'Extraordinaria',
+                date: '2026-05-28',
+                time: '09:00',
+                location: 'Centro de Operaciones de Emergencia (COE Municipal)',
+                topic: 'Sesión Extraordinaria: Plan Operativo para Temporada de Lluvias y Ciclones Tropicales 2026 y Habilitación de Refugios Temporales',
+                quorumPresent: 24,
+                quorumTotal: 24,
+                files: [
+                    {
+                        id: 'f-103-1',
+                        name: 'Acta_Extraordinaria_Lluvias_Ciclones_2026.pdf',
+                        category: 'acta',
+                        ext: 'pdf',
+                        size: '2.9 MB',
+                        simulatedPages: 10,
+                        summary: 'Declaratoria de alerta preventiva, validación de 14 refugios temporales y protocolo de desazolve de cauces.'
+                    },
+                    {
+                        id: 'f-103-2',
+                        name: 'Padron_Refugios_Temporales_Validados.xlsx',
+                        category: 'other',
+                        ext: 'xlsx',
+                        size: '520 KB',
+                        summary: 'Cédulas de evaluación estructural, capacidad de alojamiento y servicios básicos de los 14 refugios.'
+                    },
+                    {
+                        id: 'f-103-3',
+                        name: 'Oficio_Notificacion_Comite_Estatal.docx',
+                        category: 'other',
+                        ext: 'docx',
+                        size: '280 KB',
+                        summary: 'Oficio de remisión del Plan Hidrometeorológico Municipal a la Coordinación Estatal de Protección Civil.'
+                    }
+                ],
+                agreements: [
+                    {
+                        id: 'agr-103-1',
+                        description: 'Concluir el desazolve preventivo en los 6 arroyos de respuesta rápida y bocas de tormenta del primer cuadro.',
+                        responsible: 'Obras Públicas y Servicios Generales',
+                        dueDate: '2026-06-20',
+                        status: 'Cumplido'
+                    },
+                    {
+                        id: 'agr-103-2',
+                        description: 'Equipar con colchonetas, cobijas y botiquines los 4 refugios temporales de primera respuesta.',
+                        responsible: 'Sistema DIF Municipal',
+                        dueDate: '2026-07-01',
+                        status: 'En Proceso'
+                    },
+                    {
+                        id: 'agr-103-3',
+                        description: 'Instalar sensores de nivel de agua y alarmas comunitarias en colonias con historial de inundación.',
+                        responsible: 'Coordinación Municipal de PC',
+                        dueDate: '2026-07-15',
+                        status: 'Pendiente'
+                    }
+                ]
+            },
+            {
+                id: 'ses-104',
+                folio: 'CMPC-2026-004',
+                municipality: 'Sur / Valle',
+                type: 'Ordinaria',
+                date: '2026-09-12',
+                time: '12:00',
+                location: 'Auditorio Casa de la Cultura',
+                topic: 'Segunda Sesión Ordinaria: Coordinación del Simulacro Nacional 2026 y Actualización del Atlas Municipal de Riesgos',
+                quorumPresent: 17,
+                quorumTotal: 20,
+                files: [
+                    {
+                        id: 'f-104-1',
+                        name: 'Acta_2da_Ordinaria_Simulacro_Atlas.pdf',
+                        category: 'acta',
+                        ext: 'pdf',
+                        size: '1.9 MB',
+                        simulatedPages: 7,
+                        summary: 'Evaluación de hipótesis de sismo magnitud 7.2, registro de inmuebles participantes y avances del Atlas de Riesgos.'
+                    },
+                    {
+                        id: 'f-104-2',
+                        name: 'Programa_Interno_PC_Edificios_Publicos.pdf',
+                        category: 'other',
+                        ext: 'pdf',
+                        size: '1.4 MB',
+                        simulatedPages: 5,
+                        summary: 'Cronograma de dictámenes estructurales y capacitación de brigadas multifuncionales.'
+                    }
+                ],
+                agreements: [
+                    {
+                        id: 'agr-104-1',
+                        description: 'Registrar al 100% de las dependencias municipales y planteles educativos en la plataforma del Simulacro Nacional.',
+                        responsible: 'Departamento de Capacitación PC',
+                        dueDate: '2026-09-18',
+                        status: 'Cumplido'
+                    },
+                    {
+                        id: 'agr-104-2',
+                        description: 'Entregar capa georreferenciada de zonas de deslizamiento de laderas para integración al Atlas Municipal.',
+                        responsible: 'Dirección de Planeación y Catastro',
+                        dueDate: '2026-11-30',
+                        status: 'Pendiente'
+                    }
+                ]
+            }
+        ];
+
+        let sessions = [];
+        let activeTab = 'sessions';
+        let stagedFiles = []; // Archivos en el modal de creación/edición
+        let currentViewerSession = null;
+        let currentViewerFile = null;
+
+        /**
+         * Inicialización de la aplicación
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSessionsFromStorage();
+            populateMunicipalityFilter();
+            renderAll();
+        });
+
+        function loadSessionsFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    sessions = JSON.parse(raw);
+                } else {
+                    sessions = JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
+                    saveSessionsToStorage();
+                }
+            } catch (err) {
+                console.error('Error al cargar localStorage:', err);
+                sessions = JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
+            }
+        }
+
+        function saveSessionsToStorage() {
+            try {
+                // Guardamos metadatos persistentes (las URLs blob en memoria se reconstruyen o mantienen en runtimeBlobRegistry)
+                const serializable = sessions.map(s => ({
+                    ...s,
+                    files: s.files.map(f => ({
+                        id: f.id,
+                        name: f.name,
+                        category: f.category,
+                        ext: f.ext,
+                        size: f.size,
+                        simulatedPages: f.simulatedPages || 5,
+                        summary: f.summary || ''
+                    }))
+                }));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+            } catch (err) {
+                console.error('Error al guardar en localStorage:', err);
+                showToast('No se pudo guardar en almacenamiento local.', 'error');
+            }
+        }
+
+        function restoreDemoData() {
+            openConfirmModal(
+                'Restaurar Datos de Ejemplo',
+                '¿Deseas restaurar las 4 sesiones institucionales de ejemplo? Se reemplazarán los cambios actuales.',
+                () => {
+                    sessions = JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
+                    saveSessionsToStorage();
+                    populateMunicipalityFilter();
+                    renderAll();
+                    showToast('Datos institucionales de ejemplo restaurados correctamente.', 'success');
+                }
+            );
+        }
+
+        /**
+         * ============================================================================
+         * CÁLCULO DE KPIs Y FILTRADO
+         * ============================================================================
+         */
+        function populateMunicipalityFilter() {
+            const select = document.getElementById('filter-municipality');
+            const currentVal = select.value;
+            const uniqueMunis = [...new Set(sessions.map(s => s.municipality))].sort();
+            select.innerHTML = '<option value="">Todos los municipios</option>';
+            uniqueMunis.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.textContent = m;
+                select.appendChild(opt);
+            });
+            if (uniqueMunis.includes(currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        function getQuarterFromDate(dateStr) {
+            if (!dateStr) return '';
+            const month = parseInt(dateStr.split('-')[1], 10);
+            if (month >= 1 && month <= 3) return 'T1';
+            if (month >= 4 && month <= 6) return 'T2';
+            if (month >= 7 && month <= 9) return 'T3';
+            return 'T4';
+        }
+
+        function getFilteredSessions() {
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+            const muni = document.getElementById('filter-municipality').value;
+            const type = document.getElementById('filter-type').value;
+            const quarter = document.getElementById('filter-quarter').value;
+            const status = document.getElementById('filter-status').value;
+
+            return sessions.filter(s => {
+                if (muni && s.municipality !== muni) return false;
+                if (type && s.type !== type) return false;
+                if (quarter && getQuarterFromDate(s.date) !== quarter) return false;
+                if (status) {
+                    const hasMatchingAgreement = s.agreements.some(a => a.status === status);
+                    if (!hasMatchingAgreement) return false;
+                }
+                if (q) {
+                    const inSession =
+                        s.folio.toLowerCase().includes(q) ||
+                        s.municipality.toLowerCase().includes(q) ||
+                        s.topic.toLowerCase().includes(q) ||
+                        s.location.toLowerCase().includes(q);
+                    const inAgreements = s.agreements.some(a =>
+                        a.description.toLowerCase().includes(q) ||
+                        a.responsible.toLowerCase().includes(q)
+                    );
+                    const inFiles = s.files.some(f => f.name.toLowerCase().includes(q));
+                    if (!inSession && !inAgreements && !inFiles) return false;
+                }
+                return true;
+            });
+        }
+
+        function applyFilters() {
+            renderAll();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-municipality').value = '';
+            document.getElementById('filter-type').value = '';
+            document.getElementById('filter-quarter').value = '';
+            document.getElementById('filter-status').value = '';
+            renderAll();
+        }
+
+        function updateKPIs(filteredSessions) {
+            const totalSessions = filteredSessions.length;
+            const uniqueMunis = new Set(filteredSessions.map(s => s.municipality)).size;
+
+            let pdfCount = 0;
+            let totalFiles = 0;
+            let totalAgreements = 0;
+            let completed = 0;
+            let inProgress = 0;
+            let pending = 0;
+
+            filteredSessions.forEach(s => {
+                totalFiles += s.files.length;
+                pdfCount += s.files.filter(f => f.ext === 'pdf').length;
+                s.agreements.forEach(a => {
+                    totalAgreements++;
+                    if (a.status === 'Cumplido') completed++;
+                    else if (a.status === 'En Proceso') inProgress++;
+                    else pending++;
+                });
+            });
+
+            const progressPct = totalAgreements > 0 ? Math.round((completed / totalAgreements) * 100) : 0;
+
+            document.getElementById('kpi-sessions').textContent = totalSessions;
+            document.getElementById('kpi-municipalities').textContent = `${uniqueMunis} municipio${uniqueMunis === 1 ? '' : 's'}`;
+            document.getElementById('kpi-pdfs').textContent = pdfCount;
+            document.getElementById('kpi-total-files').textContent = `${totalFiles} doc${totalFiles === 1 ? '' : 's'}. totales`;
+            document.getElementById('kpi-agreements').textContent = totalAgreements;
+            document.getElementById('kpi-completed').textContent = completed;
+            document.getElementById('kpi-pending').textContent = pending;
+            document.getElementById('kpi-inprogress').textContent = `${inProgress} en proceso`;
+            document.getElementById('kpi-progress-text').textContent = `${progressPct}%`;
+            document.getElementById('kpi-progress-bar').style.width = `${progressPct}%`;
+
+            // Tab badges
+            document.getElementById('badge-sessions-count').textContent = totalSessions;
+            document.getElementById('badge-agreements-count').textContent = totalAgreements;
+        }
+
+        /**
+         * ============================================================================
+         * RENDERIZADO DE VISTAS (SESIONES Y TABLA GLOBAL DE ACUERDOS)
+         * ============================================================================
+         */
+        function switchTab(tab) {
+            activeTab = tab;
+            const btnSessions = document.getElementById('tab-sessions-btn');
+            const btnAgreements = document.getElementById('tab-agreements-btn');
+            const viewSessions = document.getElementById('view-sessions');
+            const viewAgreements = document.getElementById('view-agreements');
+
+            if (tab === 'sessions') {
+                btnSessions.className = 'px-4 py-2 rounded-lg text-sm font-bold transition flex items-center gap-2 bg-navy-900 text-white shadow-sm';
+                btnAgreements.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-700 hover:text-navy-900';
+                viewSessions.classList.remove('hidden');
+                viewAgreements.classList.add('hidden');
+            } else {
+                btnAgreements.className = 'px-4 py-2 rounded-lg text-sm font-bold transition flex items-center gap-2 bg-navy-900 text-white shadow-sm';
+                btnSessions.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 text-slate-700 hover:text-navy-900';
+                viewAgreements.classList.remove('hidden');
+                viewSessions.classList.add('hidden');
+            }
+        }
+
+        function renderAll() {
+            const filtered = getFilteredSessions();
+            updateKPIs(filtered);
+            renderSessionsList(filtered);
+            renderAgreementsTable(filtered);
+        }
+
+        function getFileIconConfig(ext) {
+            const e = (ext || '').toLowerCase();
+            if (e === 'pdf') return { icon: 'fa-file-pdf', color: 'text-rose-600', bg: 'bg-rose-50', border: 'border-rose-200' };
+            if (['xlsx', 'xls', 'csv'].includes(e)) return { icon: 'fa-file-excel', color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-200' };
+            if (['doc', 'docx'].includes(e)) return { icon: 'fa-file-word', color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200' };
+            if (['ppt', 'pptx'].includes(e)) return { icon: 'fa-file-powerpoint', color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-200' };
+            if (['jpg', 'jpeg', 'png', 'webp'].includes(e)) return { icon: 'fa-file-image', color: 'text-purple-600', bg: 'bg-purple-50', border: 'border-purple-200' };
+            return { icon: 'fa-file-zipper', color: 'text-slate-600', bg: 'bg-slate-100', border: 'border-slate-200' };
+        }
+
+        function getSessionTypeBadge(type) {
+            switch (type) {
+                case 'Instalación':
+                    return 'bg-navy-100 text-navy-900 border-navy-200';
+                case 'Extraordinaria':
+                    return 'bg-amberInst-100 text-amberInst-600 border-amber-300';
+                case 'Permanente':
+                    return 'bg-rose-100 text-rose-800 border-rose-300';
+                default:
+                    return 'bg-slate-100 text-slate-700 border-slate-200';
+            }
+        }
+
+        function getAgreementStatusBadge(status) {
+            if (status === 'Cumplido') {
+                return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+            } else if (status === 'En Proceso') {
+                return 'bg-amberInst-100 text-amberInst-600 border-amber-200';
+            }
+            return 'bg-rose-100 text-rose-800 border-rose-200';
+        }
+
+        function formatDateEs(dateStr) {
+            if (!dateStr) return 'Sin fecha';
+            const [y, m, d] = dateStr.split('-');
+            const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            return `${d} ${months[parseInt(m, 10) - 1]} ${y}`;
+        }
+
+        function renderSessionsList(list) {
+            const container = document.getElementById('view-sessions');
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-10 text-center border border-slate-200 shadow-sm">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-folder-open text-2xl"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800">No se encontraron sesiones</h3>
+                        <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">No hay registros que coincidan con los filtros seleccionados o aún no se han dado de alta sesiones.</p>
+                        <button onclick="openSessionModal()" class="mt-4 px-4 py-2 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition">
+                            <i class="fa-solid fa-plus mr-1.5"></i>Registrar Primera Sesión
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(session => {
+                const completedCount = session.agreements.filter(a => a.status === 'Cumplido').length;
+                const totalAgr = session.agreements.length;
+                const pct = totalAgr > 0 ? Math.round((completedCount / totalAgr) * 100) : 0;
+                const hasActaPdf = session.files.some(f => f.category === 'acta' || f.ext === 'pdf');
+
+                const filesHtml = session.files.map(file => {
+                    const cfg = getFileIconConfig(file.ext);
+                    const isActa = file.category === 'acta';
+                    return `
+                        <button onclick="openViewerModal('${session.id}', '${file.id}')"
+                            class="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border ${cfg.border} ${cfg.bg} hover:shadow-sm transition text-left max-w-full">
+                            <i class="fa-solid ${cfg.icon} ${cfg.color} text-sm shrink-0"></i>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-semibold text-slate-800 truncate max-w-[180px] sm:max-w-[230px] group-hover:text-navy-900">${escapeHtml(file.name)}</span>
+                                    ${isActa ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.2 rounded bg-rose-600 text-white shrink-0">Acta</span>' : ''}
+                                </div>
+                                <span class="block text-[10px] text-slate-500">${file.size} • Clic para ver</span>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                const agreementsPreviewHtml = session.agreements.map((agr, idx) => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <span class="text-xs font-bold text-navy-900 bg-navy-100 px-2 py-0.5 rounded-md shrink-0 mt-0.5">#${idx + 1}</span>
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-medium text-slate-800 leading-snug">${escapeHtml(agr.description)}</p>
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-slate-500">
+                                    <span><i class="fa-solid fa-user-tie mr-1 text-slate-400"></i>${escapeHtml(agr.responsible)}</span>
+                                    <span><i class="fa-regular fa-calendar mr-1 text-slate-400"></i>Límite: ${formatDateEs(agr.dueDate)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="shrink-0 self-end sm:self-center no-print">
+                            <select onchange="updateAgreementStatus('${session.id}', '${agr.id}', this.value)"
+                                aria-label="Cambiar estatus de acuerdo"
+                                class="text-xs font-bold px-2.5 py-1.5 rounded-lg border cursor-pointer outline-none transition ${getAgreementStatusBadge(agr.status)}">
+                                <option value="Pendiente" ${agr.status === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+                                <option value="En Proceso" ${agr.status === 'En Proceso' ? 'selected' : ''}>En Proceso</option>
+                                <option value="Cumplido" ${agr.status === 'Cumplido' ? 'selected' : ''}>Cumplido</option>
+                            </select>
+                        </div>
+                    </div>
+                `).join('');
+
+                return `
+                    <article class="bg-white rounded-2xl shadow-sm border border-slate-200/90 card-left-accent overflow-hidden transition hover:shadow-md">
+                        <div class="p-4 sm:p-5 space-y-4">
+                            <!-- Card Header -->
+                            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
+                                <div class="space-y-1.5">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold tracking-wide bg-navy-900 text-white">
+                                            ${escapeHtml(session.folio)}
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${getSessionTypeBadge(session.type)}">
+                                            Sesión ${escapeHtml(session.type)}
+                                        </span>
+                                        <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">
+                                            <i class="fa-solid fa-location-dot text-navy-800 mr-1"></i>${escapeHtml(session.municipality)}
+                                        </span>
+                                        ${hasActaPdf
+                                            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-check-circle mr-1"></i>Acta PDF Cargada</span>'
+                                            : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amberInst-100 text-amberInst-600"><i class="fa-solid fa-clock mr-1"></i>Acta Pendiente</span>'
+                                        }
+                                    </div>
+                                    <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                                        ${escapeHtml(session.topic)}
+                                    </h3>
+                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                                        <span><i class="fa-regular fa-calendar-check text-navy-800 mr-1"></i>${formatDateEs(session.date)} • ${session.time} hrs</span>
+                                        <span><i class="fa-solid fa-building-columns text-navy-800 mr-1"></i>${escapeHtml(session.location)}</span>
+                                        <span><i class="fa-solid fa-users text-navy-800 mr-1"></i>Quórum: <strong>${session.quorumPresent}/${session.quorumTotal}</strong> integrantes</span>
+                                    </div>
+                                </div>
+
+                                <!-- Card Actions -->
+                                <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+                                    ${session.files.length > 0 ? `
+                                        <button onclick="openViewerModal('${session.id}', '${session.files[0].id}')"
+                                            class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                                            <i class="fa-solid fa-file-pdf"></i>
+                                            <span>Ver PDF / Adjuntos (${session.files.length})</span>
+                                        </button>
+                                    ` : ''}
+                                    <button onclick="openSessionModal('${session.id}')"
+                                        class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition" title="Editar sesión o subir más archivos">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                        <span>Editar / Subir</span>
+                                    </button>
+                                    <button onclick="confirmDeleteSession('${session.id}')"
+                                        class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Eliminar sesión">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Attached Documents Strip -->
+                            <div class="pt-3 border-t border-slate-100">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-paperclip text-navy-800"></i> Documentación Oficial del Expediente (${session.files.length})
+                                </p>
+                                ${session.files.length > 0
+                                    ? `<div class="flex flex-wrap gap-2">${filesHtml}</div>`
+                                    : `<p class="text-xs text-slate-400 italic">No hay archivos adjuntos. Haz clic en "Editar / Subir" para cargar el Acta en PDF.</p>`
+                                }
+                            </div>
+
+                            <!-- Agreements Accordion / Summary -->
+                            <div class="pt-3 border-t border-slate-100">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-list-check text-navy-800"></i> Acuerdos de la Sesión (${completedCount}/${totalAgr} cumplidos)
+                                    </p>
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-24 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                                            <div class="bg-emerald-600 h-1.5 rounded-full" style="width: ${pct}%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-slate-600">${pct}%</span>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    ${agreementsPreviewHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderAgreementsTable(filteredSessions) {
+            const tbody = document.getElementById('agreements-table-body');
+            const statusFilter = document.getElementById('filter-status').value;
+            const rows = [];
+
+            filteredSessions.forEach(s => {
+                s.agreements.forEach(agr => {
+                    if (statusFilter && agr.status !== statusFilter) return;
+                    rows.push({ session: s, agreement: agr });
+                });
+            });
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-10 text-center text-slate-500 text-sm">
+                            No se encontraron acuerdos con los criterios de búsqueda actuales.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(({ session, agreement }) => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-3.5 px-4 align-top">
+                        <span class="inline-block px-2 py-0.5 rounded bg-navy-100 text-navy-900 font-bold text-xs">${escapeHtml(session.folio)}</span>
+                        <span class="block text-[11px] text-slate-500 mt-0.5">${formatDateEs(session.date)}</span>
+                    </td>
+                    <td class="py-3.5 px-4 align-top font-medium text-slate-700 text-xs sm:text-sm">
+                        ${escapeHtml(session.municipality)}
+                    </td>
+                    <td class="py-3.5 px-4 align-top text-slate-800 max-w-md">
+                        <p class="font-medium leading-snug">${escapeHtml(agreement.description)}</p>
+                    </td>
+                    <td class="py-3.5 px-4 align-top text-xs sm:text-sm text-slate-600">
+                        ${escapeHtml(agreement.responsible)}
+                    </td>
+                    <td class="py-3.5 px-4 align-top text-xs font-semibold text-slate-700 whitespace-nowrap">
+                        ${formatDateEs(agreement.dueDate)}
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                        <select onchange="updateAgreementStatus('${session.id}', '${agreement.id}', this.value)"
+                            class="text-xs font-bold px-2.5 py-1.5 rounded-lg border cursor-pointer outline-none transition ${getAgreementStatusBadge(agreement.status)}">
+                            <option value="Pendiente" ${agreement.status === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+                            <option value="En Proceso" ${agreement.status === 'En Proceso' ? 'selected' : ''}>En Proceso</option>
+                            <option value="Cumplido" ${agreement.status === 'Cumplido' ? 'selected' : ''}>Cumplido</option>
+                        </select>
+                    </td>
+                    <td class="py-3.5 px-4 align-top text-right no-print">
+                        ${session.files.length > 0 ? `
+                            <button onclick="openViewerModal('${session.id}', '${session.files[0].id}')"
+                                class="px-2.5 py-1.5 rounded-lg bg-navy-50 hover:bg-navy-100 text-navy-900 text-xs font-semibold transition" title="Ver expediente de la sesión">
+                                <i class="fa-solid fa-file-pdf text-rose-600 mr-1"></i>Acta
+                            </button>
+                        ` : '<span class="text-xs text-slate-400">Sin acta</span>'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateAgreementStatus(sessionId, agreementId, newStatus) {
+            const session = sessions.find(s => s.id === sessionId);
+            if (!session) return;
+            const agr = session.agreements.find(a => a.id === agreementId);
+            if (!agr) return;
+            agr.status = newStatus;
+            saveSessionsToStorage();
+            renderAll();
+            showToast(`Acuerdo actualizado a "${newStatus}".`, 'success');
+        }
+
+        /**
+         * ============================================================================
+         * MODAL DE REGISTRO / EDICIÓN Y CARGA MÚLTIPLE DE ARCHIVOS (PDF Y OTROS)
+         * ============================================================================
+         */
+        function openSessionModal(sessionId = null) {
+            const modal = document.getElementById('session-modal');
+            const title = document.getElementById('modal-form-title');
+            const agreementsContainer = document.getElementById('modal-agreements-container');
+
+            document.getElementById('session-form').reset();
+            agreementsContainer.innerHTML = '';
+            stagedFiles = [];
+
+            if (sessionId) {
+                const session = sessions.find(s => s.id === sessionId);
+                if (!session) return;
+                title.textContent = `Editar Sesión ${session.folio}`;
+                document.getElementById('edit-session-id').value = session.id;
+                document.getElementById('form-folio').value = session.folio;
+                document.getElementById('form-municipality').value = session.municipality;
+                document.getElementById('form-type').value = session.type;
+                document.getElementById('form-date').value = session.date;
+                document.getElementById('form-time').value = session.time;
+                document.getElementById('form-quorum-present').value = session.quorumPresent;
+                document.getElementById('form-quorum-total').value = session.quorumTotal;
+                document.getElementById('form-topic').value = session.topic;
+                document.getElementById('form-location').value = session.location;
+
+                stagedFiles = JSON.parse(JSON.stringify(session.files));
+                session.agreements.forEach(a => addAgreementRow(a));
+            } else {
+                title.textContent = 'Registrar Nueva Sesión del Consejo Municipal';
+                document.getElementById('edit-session-id').value = '';
+                const nextNum = String(sessions.length + 1).padStart(3, '0');
+                document.getElementById('form-folio').value = `CMPC-2026-${nextNum}`;
+                document.getElementById('form-date').value = new Date().toISOString().split('T')[0];
+                addAgreementRow();
+            }
+
+            renderStagedFiles();
+            modal.classList.remove('hidden');
+        }
+
+        function closeSessionModal() {
+            document.getElementById('session-modal').classList.add('hidden');
+        }
+
+        // Drag & Drop handlers
+        function handleDragOver(e, el) {
+            e.preventDefault();
+            el.classList.add('ring-2', 'ring-navy-900', 'scale-[1.01]');
+        }
+
+        function handleDragLeave(e, el) {
+            e.preventDefault();
+            el.classList.remove('ring-2', 'ring-navy-900', 'scale-[1.01]');
+        }
+
+        function handleDrop(e, category) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('ring-2', 'ring-navy-900', 'scale-[1.01]');
+            if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+                processUploadedFiles(e.dataTransfer.files, category);
+            }
+        }
+
+        function handleFileSelect(e, category) {
+            if (e.target.files && e.target.files.length > 0) {
+                processUploadedFiles(e.target.files, category);
+                e.target.value = ''; // reset input so same file can be re-selected if needed
+            }
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function processUploadedFiles(fileList, category) {
+            Array.from(fileList).forEach(file => {
+                const ext = file.name.split('.').pop().toLowerCase();
+                if (category === 'acta' && ext !== 'pdf') {
+                    showToast('El Acta Oficial debe estar en formato PDF.', 'error');
+                    return;
+                }
+
+                // Si se sube una nueva Acta PDF, reemplazamos la anterior categoría 'acta' o la marcamos como principal
+                if (category === 'acta') {
+                    stagedFiles = stagedFiles.filter(f => f.category !== 'acta');
+                }
+
+                const fileId = 'file-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7);
+                const blobUrl = URL.createObjectURL(file);
+
+                // Registrar Blob real en memoria para vista previa y descarga real
+                runtimeBlobRegistry.set(fileId, {
+                    blobUrl,
+                    mimeType: file.type,
+                    fileObj: file
+                });
+
+                stagedFiles.push({
+                    id: fileId,
+                    name: file.name,
+                    category: category,
+                    ext: ext,
+                    size: formatBytes(file.size),
+                    simulatedPages: Math.max(1, Math.ceil(file.size / 150000)),
+                    summary: category === 'acta'
+                        ? 'Acta oficial de sesión cargada por el usuario.'
+                        : 'Documento adjunto complementario del expediente de sesión.'
+                });
+            });
+
+            renderStagedFiles();
+            showToast('Archivo(s) agregado(s) al expediente.', 'success');
+        }
+
+        function removeStagedFile(fileId) {
+            stagedFiles = stagedFiles.filter(f => f.id !== fileId);
+            renderStagedFiles();
+        }
+
+        function renderStagedFiles() {
+            const container = document.getElementById('modal-files-list');
+            if (stagedFiles.length === 0) {
+                container.innerHTML = `
+                    <p class="text-xs text-slate-400 text-center py-2">Aún no se han adjuntado archivos en esta sesión.</p>
+                `;
+                return;
+            }
+
+            container.innerHTML = stagedFiles.map(f => {
+                const cfg = getFileIconConfig(f.ext);
+                const isReal = runtimeBlobRegistry.has(f.id);
+                return `
+                    <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl border ${cfg.border} ${cfg.bg}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <i class="fa-solid ${cfg.icon} ${cfg.color} text-lg shrink-0"></i>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(f.name)}</span>
+                                    ${f.category === 'acta' ? '<span class="px-1.5 py-0.5 text-[10px] font-bold bg-rose-600 text-white rounded">ACTA PDF</span>' : ''}
+                                    ${isReal ? '<span class="px-1.5 py-0.5 text-[10px] font-semibold bg-emerald-600 text-white rounded">Archivo Local Listo</span>' : ''}
+                                </div>
+                                <span class="text-[11px] text-slate-500">${f.size} • Formato .${f.ext.toUpperCase()}</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="removeStagedFile('${f.id}')"
+                            class="w-7 h-7 rounded-lg bg-white/80 hover:bg-rose-100 text-slate-500 hover:text-rose-600 flex items-center justify-center transition shrink-0" title="Quitar archivo">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addAgreementRow(existing = null) {
+            const container = document.getElementById('modal-agreements-container');
+            const rowId = existing ? existing.id : 'agr-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
+            const defaultDue = new Date(Date.now() + 15 * 86400000).toISOString().split('T')[0];
+
+            const div = document.createElement('div');
+            div.className = 'agreement-row p-3.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-3 items-start';
+            div.dataset.id = rowId;
+
+            div.innerHTML = `
+                <div class="sm:col-span-5">
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Descripción del Acuerdo *</label>
+                    <input type="text" class="agr-desc w-full px-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white"
+                        required placeholder="Ej. Realizar inspección en mercados públicos..." value="${existing ? escapeHtml(existing.description) : ''}">
+                </div>
+                <div class="sm:col-span-3">
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Área Responsable *</label>
+                    <input type="text" class="agr-resp w-full px-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white"
+                        required placeholder="Ej. Bomberos / Obras Públicas" value="${existing ? escapeHtml(existing.responsible) : ''}">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Fecha Límite *</label>
+                    <input type="date" class="agr-due w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white"
+                        required value="${existing ? existing.dueDate : defaultDue}">
+                </div>
+                <div class="sm:col-span-2 flex items-end gap-1.5">
+                    <div class="flex-1">
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Estatus</label>
+                        <select class="agr-status w-full px-2 py-1.5 text-xs font-semibold border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 outline-none bg-white">
+                            <option value="Pendiente" ${!existing || existing.status === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+                            <option value="En Proceso" ${existing && existing.status === 'En Proceso' ? 'selected' : ''}>En Proceso</option>
+                            <option value="Cumplido" ${existing && existing.status === 'Cumplido' ? 'selected' : ''}>Cumplido</option>
+                        </select>
+                    </div>
+                    <button type="button" onclick="this.closest('.agreement-row').remove()"
+                        class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="Eliminar acuerdo">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function saveSession(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-session-id').value;
+            const agreementRows = document.querySelectorAll('#modal-agreements-container .agreement-row');
+
+            const agreements = Array.from(agreementRows).map(row => ({
+                id: row.dataset.id,
+                description: row.querySelector('.agr-desc').value.trim(),
+                responsible: row.querySelector('.agr-resp').value.trim(),
+                dueDate: row.querySelector('.agr-due').value,
+                status: row.querySelector('.agr-status').value
+            }));
+
+            const sessionObj = {
+                id: editId || 'ses-' + Date.now(),
+                folio: document.getElementById('form-folio').value.trim(),
+                municipality: document.getElementById('form-municipality').value.trim(),
+                type: document.getElementById('form-type').value,
+                date: document.getElementById('form-date').value,
+                time: document.getElementById('form-time').value,
+                quorumPresent: parseInt(document.getElementById('form-quorum-present').value, 10) || 1,
+                quorumTotal: parseInt(document.getElementById('form-quorum-total').value, 10) || 1,
+                topic: document.getElementById('form-topic').value.trim(),
+                location: document.getElementById('form-location').value.trim(),
+                files: stagedFiles,
+                agreements: agreements
+            };
+
+            if (editId) {
+                const idx = sessions.findIndex(s => s.id === editId);
+                if (idx !== -1) sessions[idx] = sessionObj;
+                showToast(`Sesión ${sessionObj.folio} actualizada correctamente.`, 'success');
+            } else {
+                sessions.unshift(sessionObj);
+                showToast(`Sesión ${sessionObj.folio} registrada con ${sessionObj.files.length} documento(s).`, 'success');
+            }
+
+            saveSessionsToStorage();
+            populateMunicipalityFilter();
+            renderAll();
+            closeSessionModal();
+        }
+
+        function confirmDeleteSession(sessionId) {
+            const s = sessions.find(item => item.id === sessionId);
+            if (!s) return;
+            openConfirmModal(
+                'Eliminar Sesión del Consejo',
+                `¿Estás seguro de eliminar la sesión "${s.folio} — ${s.topic}" y sus ${s.agreements.length} acuerdos? Esta acción no se puede deshacer.`,
+                () => {
+                    sessions = sessions.filter(item => item.id !== sessionId);
+                    saveSessionsToStorage();
+                    populateMunicipalityFilter();
+                    renderAll();
+                    showToast(`Sesión ${s.folio} eliminada.`, 'info');
+                }
+            );
+        }
+
+        /**
+         * ============================================================================
+         * VISOR INTEGRADO DE PDF Y DOCUMENTOS ADJUNTOS
+         * ============================================================================
+         */
+        function openViewerModal(sessionId, fileId) {
+            const session = sessions.find(s => s.id === sessionId);
+            if (!session || session.files.length === 0) return;
+
+            currentViewerSession = session;
+            const targetFile = session.files.find(f => f.id === fileId) || session.files[0];
+            currentViewerFile = targetFile;
+
+            renderViewerSidebar();
+            renderViewerMainContent(targetFile);
+            document.getElementById('viewer-modal').classList.remove('hidden');
+        }
+
+        function closeViewerModal() {
+            document.getElementById('viewer-modal').classList.add('hidden');
+            document.getElementById('viewer-content-area').innerHTML = '';
+        }
+
+        function renderViewerSidebar() {
+            const sidebar = document.getElementById('viewer-attachments-sidebar');
+            sidebar.innerHTML = currentViewerSession.files.map(f => {
+                const cfg = getFileIconConfig(f.ext);
+                const isSelected = f.id === currentViewerFile.id;
+                return `
+                    <button onclick="selectFileInViewer('${f.id}')"
+                        class="w-full p-2.5 rounded-xl border text-left transition flex items-start gap-2.5 ${isSelected ? 'bg-navy-900 text-white border-navy-900 shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}">
+                        <i class="fa-solid ${cfg.icon} ${isSelected ? 'text-amber-300' : cfg.color} text-base mt-0.5 shrink-0"></i>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold truncate">${escapeHtml(f.name)}</p>
+                            <p class="text-[10px] ${isSelected ? 'text-blue-200' : 'text-slate-500'}">${f.size} • ${f.category === 'acta' ? 'Acta Principal' : 'Adjunto'}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectFileInViewer(fileId) {
+            const file = currentViewerSession.files.find(f => f.id === fileId);
+            if (!file) return;
+            currentViewerFile = file;
+            renderViewerSidebar();
+            renderViewerMainContent(file);
+        }
+
+        function renderViewerMainContent(file) {
+            const cfg = getFileIconConfig(file.ext);
+            const iconBox = document.getElementById('viewer-file-icon');
+            iconBox.innerHTML = `<i class="fa-solid ${cfg.icon} text-lg"></i>`;
+            document.getElementById('viewer-file-name').textContent = file.name;
+            document.getElementById('viewer-session-meta').textContent = `${currentViewerSession.folio} • ${currentViewerSession.municipality} • ${formatDateEs(currentViewerSession.date)}`;
+
+            const area = document.getElementById('viewer-content-area');
+            const runtimeEntry = runtimeBlobRegistry.get(file.id);
+
+            // Caso 1: Archivo real subido por el usuario en esta sesión (PDF o Imagen)
+            if (runtimeEntry) {
+                if (file.ext === 'pdf') {
+                    area.innerHTML = `
+                        <iframe src="${runtimeEntry.blobUrl}" class="w-full h-full rounded-xl border border-slate-300 bg-white shadow-inner" title="Visor PDF"></iframe>
+                    `;
+                    return;
+                }
+                if (['jpg', 'jpeg', 'png', 'webp'].includes(file.ext)) {
+                    area.innerHTML = `
+                        <div class="max-h-full flex flex-col items-center">
+                            <img src="${runtimeEntry.blobUrl}" alt="${escapeHtml(file.name)}" class="max-h-[70vh] rounded-xl shadow-lg border border-slate-200 object-contain bg-white">
+                        </div>
+                    `;
+                    return;
+                }
+            }
+
+            // Caso 2: Vista previa institucional enriquecida (para documentos precargados o archivos Office/ZIP)
+            const agreementsHtml = currentViewerSession.agreements.map((a, idx) => `
+                <li class="text-xs text-slate-700 leading-relaxed">
+                    <strong>ACUERDO ${idx + 1}:</strong> ${escapeHtml(a.description)}
+                    <span class="text-slate-500">(Responsable: ${escapeHtml(a.responsible)} — Estatus: ${a.status})</span>
+                </li>
+            `).join('');
+
+            area.innerHTML = `
+                <div class="bg-white rounded-xl shadow-lg border border-slate-200 max-w-2xl w-full p-6 sm:p-8 space-y-5 my-auto">
+                    <div class="flex items-center justify-between border-b-2 border-navy-900 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center">
+                                <i class="fa-solid fa-shield-halved text-amber-300 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-widest text-navy-900">Consejo Municipal de Protección Civil</p>
+                                <p class="text-xs text-slate-500">${escapeHtml(currentViewerSession.municipality)} • Gestión Integral del Riesgo y Bomberos</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md text-xs font-bold uppercase ${cfg.bg} ${cfg.color} border ${cfg.border}">
+                            .${file.ext.toUpperCase()}
+                        </span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(file.name)}</h4>
+                        <p class="text-xs text-slate-500">
+                            <strong>Folio de Sesión:</strong> ${escapeHtml(currentViewerSession.folio)} |
+                            <strong>Fecha:</strong> ${formatDateEs(currentViewerSession.date)} (${currentViewerSession.time} hrs) |
+                            <strong>Quórum:</strong> ${currentViewerSession.quorumPresent}/${currentViewerSession.quorumTotal}
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-navy-900">Extracto / Contenido del Documento</p>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(file.summary || 'Documento oficial integrado al expediente de sesión del Consejo Municipal.')}</p>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-navy-900">Acuerdos Asentados en el Expediente</p>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            ${agreementsHtml}
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-400">
+                        <span>Sello Digital Institucional • Validado por Secretaría Técnica</span>
+                        <span>Tamaño: ${file.size}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function downloadCurrentViewedFile() {
+            if (!currentViewerFile) return;
+            const runtimeEntry = runtimeBlobRegistry.get(currentViewerFile.id);
+
+            if (runtimeEntry) {
+                const a = document.createElement('a');
+                a.href = runtimeEntry.blobUrl;
+                a.download = currentViewerFile.name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast(`Descargando "${currentViewerFile.name}"...`, 'success');
+                return;
+            }
+
+            // Generar un archivo resumen descargable para documentos de ejemplo precargados
+            const content = [
+                'CONSEJO MUNICIPAL DE PROTECCIÓN CIVIL, GESTIÓN INTEGRAL DEL RIESGO Y BOMBEROS',
+                '============================================================================',
+                `Archivo: ${currentViewerFile.name}`,
+                `Folio Sesión: ${currentViewerSession.folio}`,
+                `Municipio: ${currentViewerSession.municipality}`,
+                `Tipo: ${currentViewerSession.type}`,
+                `Fecha y Hora: ${currentViewerSession.date} ${currentViewerSession.time} hrs`,
+                `Sede: ${currentViewerSession.location}`,
+                `Tema: ${currentViewerSession.topic}`,
+                '',
+                'RESUMEN DEL DOCUMENTO:',
+                currentViewerFile.summary || '',
+                '',
+                'ACUERDOS DE LA SESIÓN:',
+                ...currentViewerSession.agreements.map((a, i) => `${i + 1}. [${a.status}] ${a.description} (Resp: ${a.responsible} | Límite: ${a.dueDate})`)
+            ].join('\n');
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = currentViewerFile.name.replace(/\.[^/.]+$/, '') + '_Ficha_Oficial.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`Ficha oficial descargada para "${currentViewerFile.name}".`, 'success');
+        }
+
+        /**
+         * ============================================================================
+         * EXPORTACIÓN CSV Y UTILIDADES UI (TOASTS & CONFIRM MODAL)
+         * ============================================================================
+         */
+        function exportToCSV() {
+            const filtered = getFilteredSessions();
+            if (filtered.length === 0) {
+                showToast('No hay datos para exportar con los filtros actuales.', 'error');
+                return;
+            }
+
+            const headers = [
+                'Folio_Sesion',
+                'Municipio',
+                'Tipo_Sesion',
+                'Fecha',
+                'Hora',
+                'Sede',
+                'Quorum',
+                'Tema_Sesion',
+                'Documentos_Adjuntos',
+                'Acuerdo',
+                'Area_Responsable',
+                'Fecha_Limite',
+                'Estatus_Acuerdo'
+            ];
+
+            const rows = [headers.join(',')];
+
+            filtered.forEach(s => {
+                const docsList = s.files.map(f => f.name).join(' | ');
+                if (s.agreements.length === 0) {
+                    rows.push([
+                        csvCell(s.folio),
+                        csvCell(s.municipality),
+                        csvCell(s.type),
+                        csvCell(s.date),
+                        csvCell(s.time),
+                        csvCell(s.location),
+                        csvCell(`${s.quorumPresent}/${s.quorumTotal}`),
+                        csvCell(s.topic),
+                        csvCell(docsList),
+                        csvCell('Sin acuerdos'),
+                        csvCell('-'),
+                        csvCell('-'),
+                        csvCell('-')
+                    ].join(','));
+                } else {
+                    s.agreements.forEach(a => {
+                        rows.push([
+                            csvCell(s.folio),
+                            csvCell(s.municipality),
+                            csvCell(s.type),
+                            csvCell(s.date),
+                            csvCell(s.time),
+                            csvCell(s.location),
+                            csvCell(`${s.quorumPresent}/${s.quorumTotal}`),
+                            csvCell(s.topic),
+                            csvCell(docsList),
+                            csvCell(a.description),
+                            csvCell(a.responsible),
+                            csvCell(a.dueDate),
+                            csvCell(a.status)
+                        ].join(','));
+                    });
+                }
+            });
+
+            const csvContent = '\uFEFF' + rows.join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Control_Consejos_Municipales_PC_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('Reporte CSV exportado correctamente.', 'success');
+        }
+
+        function csvCell(val) {
+            const str = String(val ?? '').replace(/"/g, '""');
+            return `"${str}"`;
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let colors = 'bg-navy-900 text-white border-navy-700';
+            let icon = 'fa-circle-info text-blue-300';
+            if (type === 'success') {
+                colors = 'bg-emerald-900 text-white border-emerald-700';
+                icon = 'fa-circle-check text-emerald-300';
+            } else if (type === 'error') {
+                colors = 'bg-rose-900 text-white border-rose-700';
+                icon = 'fa-circle-exclamation text-rose-300';
+            }
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors}`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            const btn = document.getElementById('confirm-accept-btn');
+            btn.onclick = () => {
+                closeConfirmModal();
+                onConfirm();
+            };
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
